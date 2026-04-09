@@ -1,14 +1,11 @@
-# Maintainer: envolution
-# Contributor: Gavin Luo <lunt.luo@gmail.com>
-# shellcheck shell=bash disable=SC2034,SC2154
-# ci|prebuild=setffver.sh| https://github.com/envolution/aur/blob/main/maintain/build/zen-browser/setffver.sh
+# Maintainer: StaticNullException <aurcontact@teto.party>
 
 pkgbase=zen-browser
 pkgname=("$pkgbase")
-pkgver=1.16.3b
+pkgver=1.17.15b
 _zen_version=${pkgver//_/-}
-_firefox_version=143.0.4
-pkgrel=1
+_firefox_version=144.0.2
+pkgrel=2
 pkgdesc='Experience tranquillity while browsing the web without people tracking you'
 url='https://zen-browser.app/'
 arch=('x86_64')
@@ -89,8 +86,8 @@ source=(
   0004-fix-package-json.zen.patch
   0005-source-firefox-language-packs.patch
   )
-sha256sums=('af46280f2c99b0628e23b7ce55345d8df504b417b5b44faec876358d4f6805fe'
-            '9e47c9f24c0e01a67f7fb03349ac8021a692f088f54bd127c356be0835c8b61a'
+sha256sums=('SKIP'
+            'eac4722ed259008d73006c4894c18d2871702c661d14e27505812351df62806b'
             'SKIP'
             '523fba56892357a1b37811021e06d548cb94af58948294a436c566581e7454a9'
             '36bff2af04da55da0cc71f960d921889ccf21c11fcd8343087c144dfcc50f10a'

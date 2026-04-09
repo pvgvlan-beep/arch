@@ -2,15 +2,22 @@
 # Contributor: Trevor Mosey <trevor dot mosey at gmail dot com>
 
 pkgname=flyctl
-pkgver=0.3.193
+pkgver=0.4.19
 pkgrel=1
 pkgdesc="Command line tools for fly.io services"
 arch=('x86_64' 'aarch64' 'riscv64')
 url="https://github.com/superfly/${pkgname}"
 license=("Apache-2.0")
 makedepends=('go')
+checkdepends=('ruby-rake')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('e650dc54399554f52a726ca95bb8796dbab4f868432d7f9e25918669838c2c99')
+sha256sums=('03527884526347ad418ae70910faac5990f1eb44397defddbfd3516e088110a4')
+
+prepare() {
+	cd "${pkgname}-${pkgver}/"
+	export GOPATH="${srcdir}"
+	go mod download -modcacherw
+}
 
 build() {
 	cd "${pkgname}-${pkgver}/"
@@ -23,7 +30,8 @@ build() {
 }
 
 check() {
-	make -C "${pkgname}-${pkgver}" test
+	cd "${pkgname}-${pkgver}/"
+	go test ./...
 }
 
 package() {

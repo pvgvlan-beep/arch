@@ -1,14 +1,15 @@
 pkgname=libcxxwrap_julia
-pkgver=0.14.4
-pkgrel=11
+pkgver=0.14.9
+_commit=51193e0f1d7f03cb081e57af0574e5952b9ec6b1
+pkgrel=3
 pkgdesc=" C++ library for backing CxxWrap.jl "
 url="https://github.com/JuliaInterop/libcxxwrap-julia"
 arch=('aarch64' 'x86_64')
 license=('MIT')
 makedepends=(git cmake)
 depends=(julia-git)
-source=("git+https://github.com/JuliaInterop/libcxxwrap-julia#tag=v${pkgver}")
-sha256sums=('b7427d3765c76e97e02d00d7554951e679d6c3e230392370c260dfecdf52e8d1')
+source=("git+https://github.com/JuliaInterop/libcxxwrap-julia#commit=${_commit}")
+sha256sums=('c3df011dee0b09921c8b0db9bac43bc7227b83dff4311baab90c037dd8d84161')
 # LTO breaks unique linkage of guard variable
 options=('!lto')
 

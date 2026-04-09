@@ -1,22 +1,22 @@
 # Maintainer: Integral <integral@member.fsf.org>
 
 pkgname=tunet-rust
-pkgver=0.10.5
-pkgrel=1
-pkgdesc="A Tsinghua University network authentication client for Linux, written in Rust. 清华大学校园网 Rust 客户端"
+pkgver=0.10.7
+pkgrel=2
+pkgdesc="A Rust-based client for network authentication at Tsinghua University | 清华大学校园网 Rust 客户端"
 url="https://github.com/Berrysoft/${pkgname}"
 arch=('x86_64' 'aarch64')
 license=('MIT')
-depends=('openssl' 'freetype2' 'hicolor-icon-theme' 'qt6-base')
+depends=('openssl' 'curl' 'freetype2' 'hicolor-icon-theme' 'qt6-base')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bbfd48020601f61c15455462c38b678e2db0936694b080db6fc78bbae546a4ba')
+sha256sums=('70f82521696dee71dd6da5a08e41bb5fe51632a5b5d23966136fdf6126567f7b')
 options=('!lto')
 
 prepare() {
 	cd "${pkgname}-${pkgver}/"
 	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	cargo fetch --locked --target $(rustc --print host-tuple)
 }
 
 build() {

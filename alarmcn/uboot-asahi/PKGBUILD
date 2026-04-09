@@ -1,11 +1,11 @@
 # Maintainer: Hector Martin <marcan@marcan.st>
 
 pkgname=uboot-asahi
-_ver=2025.07
-_asahirel=1
+_ver=2025.10
+_asahirel=2
 
 pkgver=${_ver}.asahi${_asahirel}
-pkgrel=5
+pkgrel=7
 pkgdesc='U-Boot for Apple Silicon Macs'
 _commit_id=asahi-v${_ver}-${_asahirel}
 _srcname=u-boot-${_commit_id}
@@ -16,8 +16,8 @@ makedepends=( bc imagemagick )
 source=(
   "u-boot-${_commit_id}.tar.gz::https://github.com/AsahiLinux/u-boot/archive/${_commit_id}.tar.gz"
 )
-sha256sums=('ca6f8f8a4ca1f5ddd51b855d7cd1cd4629677bf1a31e6643b66cf6a33fd6d9e6')
-b2sums=('597e89ef2ba604fbdb0be593bacb7137f3703d39ac06c8e3296958a023fe807bfab863e3c675ef5b3893bfd9a25b73b12d2fcdd89804ab5b14269f2e21f32558')
+sha256sums=('899895de62aeef3d6c7360133396089bdf85ac09490429b2b3f69a4dfdfcb415')
+b2sums=('50f8233ced5927267a3b345e89927223ba811523830c61c05e8641693b79aa4dbe3bf5abde1cdf932b159141540d40be0aa01baeeba8e1843c85205a0a64c3bc')
 
 prepare() {
   cd "${srcdir}/$_srcname"

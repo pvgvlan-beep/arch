@@ -8,7 +8,7 @@
 ## options
 : ${_gwt_version:=2.12.2}
 : ${_java_version:=17}
-: ${_nodeversion:=23}
+: ${_nodeversion:=25}
 : ${_pandocver:=current}
 : ${_soci_version:=4.0.3}
 
@@ -16,13 +16,13 @@
 : ${_quarto:=false}
 
 # dependencies/common/install-copilot-language-server
-: ${_copilot_version:=1.378.0}
+: ${_copilot_version:=1.399.0}
 
-: ${_commit:=20de356561bd58a6d88927cce948bd076d06e4ca}
+: ${_commit:=0e924abb984501b0d66b204ea06b60fc7813275a}
 
 _pkgname="rstudio-desktop"
 pkgname="$_pkgname"
-pkgver=2025.09.1.401
+pkgver=2026.01.1.403
 pkgrel=1
 pkgdesc="A powerful and productive integrated development environment (IDE) for R programming language"
 url="https://github.com/rstudio/rstudio"
@@ -87,10 +87,12 @@ _source_main() {
   source=(
     "rstudio-$pkgver-${_commit::7}.$_pkgext"::"https://github.com/rstudio/rstudio/archive/$_commit.$_pkgext"
     "quarto"::"git+https://github.com/quarto-dev/quarto.git#branch=${_quarto_branch}"
+    '0001-steady_timer.patch'
   )
   sha256sums=(
     'SKIP'
     'SKIP'
+    'd192d1f7344fcf73bf7ffc404f0a385a1d4fbfd962b701689cd84099d97ab90a'
   )
 }
 
@@ -135,8 +137,17 @@ _source_soci() {
 }
 
 _source_copilot() {
-  source+=("https://github.com/github/copilot-language-server-release/releases/download/${_copilot_version}/copilot-language-server-linux-x64-${_copilot_version}.zip")
-  sha256sums+=('SKIP')
+  _copilot_js="copilot-language-server-js-${_copilot_version}"
+
+  noextract+=("${_copilot_js}.zip")
+
+  local _copilot_url="https://github.com/github/copilot-language-server-release"
+  source+=("$_copilot_url/releases/download/${_copilot_version}/copilot-language-server-linux-x64-${_copilot_version}.zip"
+    "$_copilot_url/releases/download/${_copilot_version}/${_copilot_js}.zip")
+  sha256sums+=(
+    'SKIP'
+    'SKIP'
+  )
 }
 
 _source_main
@@ -154,7 +165,7 @@ _nvm_env() {
   nvm use $_nodeversion
 
   _npm_path="$(which npm | sed -E 's&/[^/]+$&&')"
-  export RSTUDIO_NODE_VERSION=$(echo "$_npm_path" | sed -E 's&^\S+/v([0-9\.]+)/\S+$&\1&')
+  _node_version=$(echo "$_npm_path" | sed -E 's&^\S+/v([0-9\.]+)/\S+$&\1&')
 }
 
 prepare() (
@@ -163,17 +174,24 @@ prepare() (
 
   cd "$_pkgsrc"
   # Do not use outdated version name of pandoc
-  sed -E -e '/PANDOC_VERSION/s/"[0-9\.]+"/"'${_pandocver}'"/' -i "cmake/globals.cmake"
+  sed -E -e '/PANDOC_VERSION/s/"[0-9\.]+"/"'${_pandocver}'"/' -i cmake/globals.cmake
 
   # Suppress _FORTIFY_SOURCE mismatch warnings
-  sed -i 's/D_FORTIFY_SOURCE=2/D_FORTIFY_SOURCE=3/' "src/cpp/CMakeLists.txt"
+  sed -e 's/D_FORTIFY_SOURCE=2/D_FORTIFY_SOURCE=3/' -i src/cpp/CMakeLists.txt
+
+  # fix for Boost 1.89
+  sed -e 's/^\s*system$//' -i src/cpp/CMakeLists.txt
+
+  patch -Np1 -F100 -i ../0001-steady_timer.patch
 
   # fix npm/node paths
   sed -E -e 's&set\(RSTUDIO_NODE_PATH .*\)&set(RSTUDIO_NODE_PATH "/usr/bin")&' \
+    -e 's&(set\((RSTUDIO_INSTALLED_NODE_VERSION|RSTUDIO_NODE_VERSION)) "\S+"&\1 "'${_node_version}'"&' \
     -i cmake/globals.cmake
 
-  install -dm755 "$srcdir/$_pkgsrc/dependencies/common/node"
-  ln -sfT "$NVM_DIR/versions/node/v$RSTUDIO_NODE_VERSION" "$srcdir/$_pkgsrc/dependencies/common/node/${RSTUDIO_NODE_VERSION}-patched"
+  install -dm755 dependencies/common/node
+  ln -sfT "$NVM_DIR/versions/node/v$_node_version" \
+    dependencies/common/node/"${_node_version}-installed"
 
   sed -E -e 's&^external-node-path=.*$&external-node-path=/usr/bin/node&' \
     -i src/cpp/conf/rsession-dev.conf
@@ -206,8 +224,12 @@ prepare() (
   ln -sfT /usr/share/myspell/dicts dictionaries
   ln -sfT /usr/share/mathjax2 mathjax-27
 
-  install -Dm755 "$srcdir/copilot-language-server" -t "copilot-language-server"
   ln -sfT "$srcdir/soci-$_soci_version" "soci-$_soci_version"
+
+  # copilot
+  install -Dm755 "$srcdir/copilot-language-server" -t "copilot-language-server"
+  mkdir -p copilot-language-server-js
+  bsdtar -xf "$srcdir/${_copilot_js}.zip" -C copilot-language-server-js
 
   # Panmirror is picked up now from Quarto repo
   ln -sfT "$srcdir/quarto" "$srcdir/$_pkgsrc/src/gwt/lib/quarto"
@@ -225,7 +247,9 @@ build() (
   export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
   _nvm_env
-  _run_if_exists _build_soci
+
+  echo "Building soci..."
+  _build_soci
 
   # Quarto set up
   if (pacman -Q quarto > /dev/null 2> /dev/null); then
@@ -338,10 +362,4 @@ export ELECTRON_FORCE_IS_PACKAGED
 
 exec /usr/lib/rstudio/rstudio "\${flags[@]}" "\$@"
 END
-}
-
-_run_if_exists() {
-  if declare -F "$1" > /dev/null; then
-    eval "$1"
-  fi
 }

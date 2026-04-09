@@ -1,7 +1,7 @@
 pkgname=julia-git-xml2_jll-src
-pkgver=2.14.4+0
-_commit=1233fe165bdc2bc4fac8594423407cd1747f6ccb
-pkgrel=3
+pkgver=2.15.1+0
+_commit=ec9b28ad3882e55ce2e71851f46db55d51a269fc
+pkgrel=1
 pkgdesc="XML2_jll.jl"
 url="https://github.com/JuliaBinaryWrappers/XML2_jll.jl.git"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git libxml2)
 source=("git+https://github.com/JuliaBinaryWrappers/XML2_jll.jl.git#commit=$_commit"
         jll.toml)
-sha256sums=('f5b8ad912deefdee157b2259a24b69d10bd3c372d74f161cb329569d73ef326f'
+sha256sums=('fec75c4b0be95cddf4589aeb04de22b10f891d832411ecc18cc8fb77cae59312'
             '28549d3cd53f7f90d6974823d11e99548db90a0f4941e2fdbc8724847796143a')
 
 build() {

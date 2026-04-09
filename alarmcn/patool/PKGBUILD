@@ -3,21 +3,23 @@
 # Contributor: Daniel Larsson <znixen@live.se>
 
 pkgname=patool
-pkgver=4.0.0
+pkgver=4.0.4
 pkgrel=1
 pkgdesc="portable command line archive file manager"
 arch=('any')
 url="https://wummel.github.io/${pkgname}"
 license=('GPL-3.0-or-later')
 depends=('python')
-makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools' 'python-argcomplete')
-optdepends=("lz4: extracting LZ4 archives"
-    "p7zip: extracting ZIP and 7z files"
-    "unarchiver: extracting various formats"
-    "unrar: extracting RAR files"
-    "zstd: extracting ZSTANDARD files")
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools' 'python-setuptools-reproducible' 'python-argcomplete')
+optdepends=(
+	"lz4: extracting LZ4 archives"
+	"p7zip: extracting ZIP and 7z files"
+	"unarchiver: extracting various formats"
+	"unrar: extracting RAR files"
+	"zstd: extracting ZSTANDARD files"
+)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/wummel/${pkgname}/archive/${pkgver}.tar.gz")
-sha256sums=('1e56fedfc2b17778e7f8ed944856704d7e027f2b87546011d8defc428c02ab88')
+sha256sums=('ac9cebc3cf0d737906a0ed9ba37f4f722c2c5b7ae9d3c748c31aaefc3432f318')
 
 build() {
 	cd "${pkgname}-${pkgver}/"

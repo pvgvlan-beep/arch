@@ -2,7 +2,7 @@
 
 pkgbase=sing-geosite
 pkgname=(sing-geosite-db sing-geosite-rule-set)
-pkgver=20250916122507
+pkgver=20260307133324
 pkgrel=1
 pkgdesc="Geosite Database and Rule Sets for sing-box"
 arch=(any)
@@ -15,11 +15,11 @@ source=("${pkgver}-geosite.db::$url/releases/download/$pkgver/geosite.db"
         "${pkgver}-geosite-cn.db.sha256sum::$url/releases/download/$pkgver/geosite-cn.db.sha256sum"
         "${pkgver}-rule-set.tar.gz::$url/archive/refs/heads/rule-set.tar.gz"
         "${pkgver}-LICENSE::https://raw.githubusercontent.com/v2fly/domain-list-community/master/LICENSE")
-sha256sums=('fc4dd072275c87fc5c344b0458f46839310ab76af31d9d56d214681bdac9e427'
-            '4bfee0a7b67b77fb38f0d6b456a61983b3b5998bacb60132ec300dcde7e7f2b7'
-            'f32bf317460448c7a8a47f67f3cbc12e336e1462ee08d6da0a3b92954b90079a'
-            '1f67efbd04ce831c7e1f2313b5455d0a037931662ed4e42f1f908140dd09d640'
-            'd9e81260d23709e951d4135bb18da44ccfa44937204e138a615183ddac206c4b'
+sha256sums=('531fba1cfc8beafcf1af66a90b27641332041be92949221092ba2db65b604bb8'
+            '9b43a6335fa5a39e29f92f0c3f57bf206845840bbef96b611dfdc7134d1684e1'
+            '8c3bc410fa55f7abab013b0089a8582733b7d0369186b2266970315228d66899'
+            '9fb9ff76715c777a2c2556195bb8941250b3183dd2b9ed35dfd8fa56641db83f'
+            'e500522e33f8f4f790e4f04310660922c3668dc3d8a8e2499182ce635dfccd22'
             'b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2')
 
 prepare() {

@@ -3,7 +3,7 @@
 # Contributor: Stefan Husmann <stefan-husmann@t-online.de>
 
 pkgname=('gdb-git' 'gdb-common-git')
-pkgver=123792.c1a7d039587
+pkgver=125519.fe4a9529313
 pkgrel=1
 pkgdesc="The GNU Debugger from git"
 arch=(armv7h aarch64 i686 x86_64)
@@ -14,7 +14,7 @@ makedepends=(git texinfo python guile ncurses expat xz
 provides=('gdb-common' 'gdb')
 conflicts=('gdb-common' 'gdb')
 backup=('etc/gdb/gdbinit')
-options=('!libtool')
+options=('!libtool' '!lto')
 source=('gdb::git+https://sourceware.org/git/binutils-gdb.git')
 sha256sums=('SKIP')
 
@@ -36,10 +36,6 @@ build() {
 
   mkdir -p build
   cd build
-
-  # This is a hack but I don't know why it's missing from the linking...
-  LDFLAGS+=' -lbfd'
-  export LDFLAGS
 
   ../configure \
     --prefix=/usr \

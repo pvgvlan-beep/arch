@@ -3,7 +3,7 @@
 
 pkgname=mpv-git
 _gitname=mpv
-pkgver=0.40.0.r389.g2412fea
+pkgver=0.41.0.r271.g9bb5a0b
 epoch=1
 pkgrel=1
 pkgdesc='A free, open source, and cross-platform media player (with all possible libs)'
@@ -38,6 +38,7 @@ depends=(
     'libvdpau'
     'libx11'
     'libxext'
+    'libxfixes'
     'libxkbcommon'
     'libxpresent'
     'libxrandr'
@@ -49,6 +50,7 @@ depends=(
     'rubberband'
     'sdl2'
     'sndio'
+    'subrandr'
     'uchardet'
     'vapoursynth'
     'vulkan-icd-loader'
@@ -61,6 +63,7 @@ depends=(
     'wayland-protocols'
 )
 makedepends=(
+    'amf-headers'
     'git'
     'meson'
     'openal'
@@ -94,8 +97,11 @@ build() {
         '-Dcdda=enabled'
         '-Dlua=enabled' '-Dlua=luajit'
         '-Ddvbin=enabled'
-        '-Dsdl2=enabled'
+        '-Dsdl2-gamepad=enabled'
+        '-Dsdl2-audio=enabled'
+        '-Dsdl2-video=enabled'
         '-Ddvdnav=enabled'
+        '-Dopenal=enabled'
     )
     
     local _other_os_flags=(
@@ -131,9 +137,12 @@ build() {
         '-Duwp=disabled' # Windows
         '-Dvaapi-win32=disabled' # Windows
         '-Dspirv-cross=disabled' '-Dshaderc=disabled' # Windows, see https://github.com/mpv-player/mpv/commit/60a31a8a284e539043c47a33ff90f3d55aade6a8
+        '-Damf=disabled' # TODO: Currently only support DirectX.
         '-Dopensles=disabled' # Android
         '-Degl-android=disabled' # Android
         '-Dandroid-media-ndk=disabled' # Android
+        '-Daaudio=disabled' # Android
+        '-Daudiotrack=disabled' # Android
         '-Doss-audio=disabled' # Not Linux
     )
     
@@ -161,6 +170,7 @@ package() {
         'libpulse.so'
         'librubberband.so'
         'libsndio.so'
+        'libsubrandr.so'
         'libva.so' 'libva-x11.so' 'libva-wayland.so' 'libva-drm.so'
         'libvdpau.so'
         'libvulkan.so'

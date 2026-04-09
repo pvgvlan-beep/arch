@@ -7,6 +7,9 @@ post_build: git_pkgbuild_commit
 build_prefix: archlinuxcn-aarch64
 time_limit_hours: 4.5
 
+allowed_workers:
+  - yyc
+
 repo_depends:
   - julia-git
   - julia-git: julia-git-package-env
@@ -22,8 +25,10 @@ repo_depends:
   - gperftools-dynamic-tls
   - highs
   - libbitshuffle
+  - libcxxwrap_julia
   - libddierckx-git
   - libearcut_jll-git
+  - liblemon_jll
   - libllvmextra_jll
   - metis
   - mpich
@@ -41,7 +46,6 @@ repo_depends:
   - julia-git-llvmextra_jll-src
   - julia-git-mkl_jll-src
   - julia-git-openexr_jll-src
-  - julia-git-pardiso-src
   - julia-git-pycall-src
   - julia-git-spirv_llvm_translator_unified_jll-src
   - julia-git-symengine_jll-src
@@ -55,7 +59,6 @@ update_on_build:
   - pkgbase: julia-git-llvmextra_jll-src
   - pkgbase: julia-git-mkl_jll-src
   - pkgbase: julia-git-openexr_jll-src
-  - pkgbase: julia-git-pardiso-src
   - pkgbase: julia-git-pycall-src
   - pkgbase: julia-git-spirv_llvm_translator_unified_jll-src
   - pkgbase: julia-git-symengine_jll-src
@@ -68,6 +71,8 @@ update_on:
     alpm: julia-git-abstractffts-src
   - alias: alpm-lilac
     alpm: julia-git-abstractlattices-src
+  - alias: alpm-lilac
+    alpm: julia-git-abstractplutodingetjes-src
   - alias: alpm-lilac
     alpm: julia-git-abstracttrees-src
   - alias: alpm-lilac
@@ -95,11 +100,7 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-animations-src
   - alias: alpm-lilac
-    alpm: julia-git-antic_jll-src
-  - alias: alpm-lilac
     alpm: julia-git-aqua-src
-  - alias: alpm-lilac
-    alpm: julia-git-arb_jll-src
   - alias: alpm-lilac
     alpm: julia-git-arnoldimethod-src
   - alias: alpm-lilac
@@ -125,6 +126,24 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-aws-src
   - alias: alpm-lilac
+    alpm: julia-git-aws_c_auth_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_cal_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_common_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_compression_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_http_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_io_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_s3_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_c_sdkutils_jll-src
+  - alias: alpm-lilac
+    alpm: julia-git-aws_checksums_jll-src
+  - alias: alpm-lilac
     alpm: julia-git-awss3-src
   - alias: alpm-lilac
     alpm: julia-git-argcheck-src
@@ -138,8 +157,6 @@ update_on:
     alpm: julia-git-bangbang-src
   - alias: alpm-lilac
     alpm: julia-git-basedirs-src
-  - alias: alpm-lilac
-    alpm: julia-git-basetype-src
   - alias: alpm-lilac
     alpm: julia-git-baselet-src
   - alias: alpm-lilac
@@ -222,8 +239,6 @@ update_on:
     alpm: julia-git-cairomakie-src
   - alias: alpm-lilac
     alpm: julia-git-cancellationtokens-src
-  - alias: alpm-lilac
-    alpm: julia-git-cassette-src
   - alias: alpm-lilac
     alpm: julia-git-categoricalarrays-src
   - alias: alpm-lilac
@@ -399,8 +414,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-decfp_jll-src
   - alias: alpm-lilac
-    alpm: julia-git-deepdiffs-src
-  - alias: alpm-lilac
     alpm: julia-git-definesingletons-src
   - alias: alpm-lilac
     alpm: julia-git-delaunaytriangulation-src
@@ -436,6 +449,8 @@ update_on:
     alpm: julia-git-distances-src
   - alias: alpm-lilac
     alpm: julia-git-distributions-src
+  - alias: alpm-lilac
+    alpm: julia-git-dlfcn_win32_jll-src
   - alias: alpm-lilac
     alpm: julia-git-docstringextensions-src
   - alias: alpm-lilac
@@ -505,9 +520,9 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-fastpower-src
   - alias: alpm-lilac
-    alpm: julia-git-fastrounding-src
-  - alias: alpm-lilac
     alpm: julia-git-ffmpeg-src
+  - alias: alpm-lilac
+    alpm: julia-git-ffta-src
   - alias: alpm-lilac
     alpm: julia-git-fftviews-src
   - alias: alpm-lilac
@@ -541,8 +556,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-fastalmostbandedmatrices-src
   - alias: alpm-lilac
-    alpm: julia-git-foldingtrees-src
-  - alias: alpm-lilac
     alpm: julia-git-fontconfig_jll-src
   - alias: alpm-lilac
     alpm: julia-git-format-src
@@ -559,8 +572,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-fribidi_jll-src
   - alias: alpm-lilac
-    alpm: julia-git-functionproperties-src
-  - alias: alpm-lilac
     alpm: julia-git-functionwrappers-src
   - alias: alpm-lilac
     alpm: julia-git-functionwrapperswrappers-src
@@ -570,8 +581,6 @@ update_on:
     alpm: julia-git-garishprint-src
   - alias: alpm-lilac
     alpm: julia-git-gaussquadrature-src
-  - alias: alpm-lilac
-    alpm: julia-git-generalizedgenerated-src
   - alias: alpm-lilac
     alpm: julia-git-genericlinearalgebra-src
   - alias: alpm-lilac
@@ -630,8 +639,6 @@ update_on:
     alpm: julia-git-grisu-src
   - alias: alpm-lilac
     alpm: julia-git-groebner-src
-  - alias: alpm-lilac
-    alpm: julia-git-groupscore-src
   - alias: alpm-lilac
     alpm: julia-git-gsl-src
   - alias: alpm-lilac
@@ -811,8 +818,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-juliasyntax-src
   - alias: alpm-lilac
-    alpm: julia-git-juliavariables-src
-  - alias: alpm-lilac
     alpm: julia-git-jump-src
   - alias: alpm-lilac
     alpm: julia-git-jumpprocesses-src
@@ -845,8 +850,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-layoutpointers-src
   - alias: alpm-lilac
-    alpm: julia-git-lazy-src
-  - alias: alpm-lilac
     alpm: julia-git-lazyarrays-src
   - alias: alpm-lilac
     alpm: julia-git-lazymodules-src
@@ -870,6 +873,10 @@ update_on:
     alpm: julia-git-lerc_jll-src
   - alias: alpm-lilac
     alpm: julia-git-levyarea-src
+  - alias: alpm-lilac
+    alpm: julia-git-libalpm-src
+  - alias: alpm-lilac
+    alpm: julia-git-libarchive-src
   - alias: alpm-lilac
     alpm: julia-git-libarchive_jll-src
   - alias: alpm-lilac
@@ -947,8 +954,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-makie-src
   - alias: alpm-lilac
-    alpm: julia-git-makiecore-src
-  - alias: alpm-lilac
     alpm: julia-git-manifolddiff-src
   - alias: alpm-lilac
     alpm: julia-git-manifolds-src
@@ -988,8 +993,6 @@ update_on:
     alpm: julia-git-microcollections-src
   - alias: alpm-lilac
     alpm: julia-git-micromamba-src
-  - alias: alpm-lilac
-    alpm: julia-git-mkl-src
   - alias: alpm-lilac
     alpm: julia-git-mlstyle-src
   - alias: alpm-lilac
@@ -1221,8 +1224,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-pavito-src
   - alias: alpm-lilac
-    alpm: julia-git-pcre_jll-src
-  - alias: alpm-lilac
     alpm: julia-git-pdmats-src
   - alias: alpm-lilac
     alpm: julia-git-parameters-src
@@ -1234,10 +1235,6 @@ update_on:
     alpm: julia-git-physicalconstants-src
   - alias: alpm-lilac
     alpm: julia-git-pidfile-src
-  - alias: alpm-lilac
-    alpm: julia-git-pikaparser-src
-  - alias: alpm-lilac
-    alpm: julia-git-pipe-src
   - alias: alpm-lilac
     alpm: julia-git-pixman_jll-src
   - alias: alpm-lilac
@@ -1401,11 +1398,15 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-runtimegeneratedfunctions-src
   - alias: alpm-lilac
+    alpm: julia-git-s2n_tls_jll-src
+  - alias: alpm-lilac
     alpm: julia-git-sccnonlinearsolve-src
   - alias: alpm-lilac
     alpm: julia-git-scimlbase-src
   - alias: alpm-lilac
     alpm: julia-git-scimljacobianoperators-src
+  - alias: alpm-lilac
+    alpm: julia-git-scimllogging-src
   - alias: alpm-lilac
     alpm: julia-git-scimlnlsolve-src
   - alias: alpm-lilac
@@ -1414,8 +1415,6 @@ update_on:
     alpm: julia-git-scimlpublic-src
   - alias: alpm-lilac
     alpm: julia-git-scimlstructures-src
-  - alias: alpm-lilac
-    alpm: julia-git-setrounding-src
   - alias: alpm-lilac
     alpm: julia-git-shaderabstractions-src
   - alias: alpm-lilac
@@ -1431,15 +1430,11 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-showoff-src
   - alias: alpm-lilac
-    alpm: julia-git-simddualnumbers-src
-  - alias: alpm-lilac
     alpm: julia-git-acl_jll-src
   - alias: alpm-lilac
     alpm: julia-git-simdtypes-src
   - alias: alpm-lilac
     alpm: julia-git-simplebufferstream-src
-  - alias: alpm-lilac
-    alpm: julia-git-simplegraphs-src
   - alias: alpm-lilac
     alpm: julia-git-simplenonlinearsolve-src
   - alias: alpm-lilac
@@ -1470,8 +1465,6 @@ update_on:
     alpm: julia-git-sparsebandedmatrices-src
   - alias: alpm-lilac
     alpm: julia-git-sparseconnectivitytracer-src
-  - alias: alpm-lilac
-    alpm: julia-git-sparsedifftools-src
   - alias: alpm-lilac
     alpm: julia-git-sparseinversesubset-src
   - alias: alpm-lilac
@@ -1506,8 +1499,6 @@ update_on:
     alpm: julia-git-sortingalgorithms-src
   - alias: alpm-lilac
     alpm: julia-git-specialfunctions-src
-  - alias: alpm-lilac
-    alpm: julia-git-stablehashtraits-src
   - alias: alpm-lilac
     alpm: julia-git-stablerngs-src
   - alias: alpm-lilac
@@ -1645,6 +1636,8 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-tulip-src
   - alias: alpm-lilac
+    alpm: julia-git-tullio-src
+  - alias: alpm-lilac
     alpm: julia-git-tupletools-src
   - alias: alpm-lilac
     alpm: julia-git-typedtables-src
@@ -1661,8 +1654,6 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-unsafeatomics-src
   - alias: alpm-lilac
-    alpm: julia-git-unsafeatomicsllvm-src
-  - alias: alpm-lilac
     alpm: julia-git-unsafepointers-src
   - alias: alpm-lilac
     alpm: julia-git-micromamba_jll-src
@@ -1674,8 +1665,6 @@ update_on:
     alpm: julia-git-unicodefun-src
   - alias: alpm-lilac
     alpm: julia-git-unitful-src
-  - alias: alpm-lilac
-    alpm: julia-git-unitfullatexify-src
   - alias: alpm-lilac
     alpm: julia-git-unzip-src
   - alias: alpm-lilac
@@ -1697,11 +1686,7 @@ update_on:
   - alias: alpm-lilac
     alpm: julia-git-wayland_jll-src
   - alias: alpm-lilac
-    alpm: julia-git-wayland_protocols_jll-src
-  - alias: alpm-lilac
     alpm: julia-git-weakcachesets-src
-  - alias: alpm-lilac
-    alpm: julia-git-weakkeyiddicts-src
   - alias: alpm-lilac
     alpm: julia-git-weakrefstrings-src
   - alias: alpm-lilac
@@ -1716,8 +1701,6 @@ update_on:
     alpm: julia-git-widgetsbase-src
   - alias: alpm-lilac
     alpm: julia-git-isoband_jll-src
-  - alias: alpm-lilac
-    alpm: julia-git-widthlimitedio-src
   - alias: alpm-lilac
     alpm: julia-git-wignersymbols-src
   - alias: alpm-lilac
@@ -1762,8 +1745,6 @@ update_on:
     alpm: julia-git-xorg_libxrandr_jll-src
   - alias: alpm-lilac
     alpm: julia-git-xorg_libxrender_jll-src
-  - alias: alpm-lilac
-    alpm: julia-git-xorg_libpthread_stubs_jll-src
   - alias: alpm-lilac
     alpm: julia-git-xorg_libxcb_jll-src
   - alias: alpm-lilac

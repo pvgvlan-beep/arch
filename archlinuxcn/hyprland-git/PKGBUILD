@@ -5,7 +5,7 @@
 
 pkgname=hyprland-git
 _pkgname=${pkgname%-git}
-pkgver=0.51.0.r70.b965fb2a4
+pkgver=0.54.0.r71.a4ecae916
 pkgrel=1
 pkgdesc="A dynamic tiling Wayland compositor based on wlroots that doesn't sacrifice on its looks."
 arch=(x86_64 aarch64)
@@ -49,7 +49,11 @@ depends=(cairo
 	aquamarine-git
 	libxcursor
 	hyprgraphics-git
-	re2)
+	re2
+	muparser
+	hyprland-guiutils-git
+	hyprwire-git
+)
 makedepends=(
 	git
 	cmake

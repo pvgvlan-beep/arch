@@ -2,7 +2,7 @@
 
 pkgname=caligula-git
 _pkgname=${pkgname%-git}
-pkgver=0.4.8.r11.g574f1f3
+pkgver=0.4.10.r6.g971b18a
 pkgrel=1
 pkgdesc="A user-friendly, lightweight TUI for disk imaging"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -31,13 +31,13 @@ build() {
 	cd "${_pkgname}/"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	RUSTFLAGS="--cfg tracing_unstable" cargo build --frozen --release --all-features
+	RUSTFLAGS="--cfg tracing_unstable" cargo build --release --all-features # --frozen
 }
 
 check() {
 	cd "${_pkgname}/"
 	export RUSTUP_TOOLCHAIN=stable
-	RUSTFLAGS="--cfg tracing_unstable" cargo test --frozen --all-features
+	RUSTFLAGS="--cfg tracing_unstable" cargo test --all-features # --frozen
 }
 
 package() {

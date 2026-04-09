@@ -12,6 +12,7 @@ _jlpackages=(
   AbstractDifferentiation
   AbstractFFTs
   AbstractLattices
+  AbstractPlutoDingetjes
   AbstractTrees
   Accessors
   Adapt
@@ -22,9 +23,7 @@ _jlpackages=(
   AmplNLWriter
   AndorSIF
   Animations
-  Antic_jll
   Aqua
-  Arb_jll
   ArgCheck
   ArnoldiMethod
   Arpack
@@ -42,7 +41,6 @@ _jlpackages=(
   BandedMatrices
   BangBang
   BaseDirs
-  BaseType
   Baselet
   BatchedRoutines
   BenchmarkTools
@@ -93,7 +91,6 @@ _jlpackages=(
   Cairo_jll
   Calculus
   CancellationTokens
-  Cassette
   CatIndices
   CategoricalArrays
   Cbc
@@ -173,7 +170,6 @@ _jlpackages=(
   Dbus_jll
   DecFP
   DecFP_jll
-  DeepDiffs
   DefineSingletons
   DelaunayTriangulation
   DelayDiffEq
@@ -219,6 +215,7 @@ _jlpackages=(
   EzXML
   FFMPEG
   FFMPEG_jll
+  FFTA
   FFTViews
   FFTW
   FFTW_jll
@@ -232,7 +229,6 @@ _jlpackages=(
   FastLapackInterface
   FastLevenbergMarquardt
   FastPower
-  FastRounding
   FileIO
   FilePaths
   FilePathsBase
@@ -244,7 +240,6 @@ _jlpackages=(
   FixedSizeArrays
   FlameGraphs
   FlatBuffers
-  FoldingTrees
   Fontconfig_jll
   Format
   ForwardDiff
@@ -253,7 +248,6 @@ _jlpackages=(
   FreeTypeAbstraction
   FreqTables
   FriBidi_jll
-  FunctionProperties
   FunctionWrappers
   FunctionWrappersWrappers
   Functors
@@ -270,7 +264,6 @@ _jlpackages=(
   GSL_jll
   GarishPrint
   GaussQuadrature
-  GeneralizedGenerated
   GenericLinearAlgebra
   GenericSchur
   GeoFormatTypes
@@ -291,7 +284,6 @@ _jlpackages=(
   GridLayoutBase
   Grisu
   Groebner
-  GroupsCore
   H5Zbitshuffle
   H5Zblosc
   H5Zbzip2
@@ -381,7 +373,6 @@ _jlpackages=(
   JuliaFormatter
   JuliaInterpreter
   JuliaSyntax
-  JuliaVariables
   JumpProcesses
   Juniper
   KLU
@@ -410,13 +401,14 @@ _jlpackages=(
   Latexify
   LatticeRules
   LayoutPointers
-  Lazy
   LazyArrays
   LazyModules
   LeastSquaresOptim
   LeftChildRightSiblingTrees
   LegibleLambdas
   LevyArea
+  LibALPM
+  LibArchive
   LibArchive_jll
   LibTracyClient_jll
   Libffi_jll
@@ -449,7 +441,6 @@ _jlpackages=(
   MAT
   MD5
   METIS_jll
-  MKL
   MKL_jll
   MLStyle
   MPC_jll
@@ -461,7 +452,6 @@ _jlpackages=(
   MacroTools
   MadNLP
   Makie
-  MakieCore
   ManifoldDiff
   Manifolds
   ManifoldsBase
@@ -577,7 +567,6 @@ _jlpackages=(
   OrdinaryDiffEqTsit5
   OrdinaryDiffEqVerner
   Osi_jll
-  PCRE_jll
   PDMats
   PMIx_jll
   PNGFiles
@@ -588,7 +577,6 @@ _jlpackages=(
   Pango_jll
   ParallelMergeCSR
   Parameters
-  Pardiso
   Parsers
   PartialFunctions
   PartitionedArrays
@@ -597,8 +585,6 @@ _jlpackages=(
   Permutations
   PhysicalConstants
   Pidfile
-  PikaParser
-  Pipe
   Pixman_jll
   PkgVersion
   PlotThemes
@@ -678,7 +664,6 @@ _jlpackages=(
   RuntimeGeneratedFunctions
   SCCNonlinearSolve
   SIMD
-  SIMDDualNumbers
   SIMDTypes
   SLEEFPirates
   SPIRVIntrinsics
@@ -688,6 +673,7 @@ _jlpackages=(
   SPRAL_jll
   SciMLBase
   SciMLJacobianOperators
+  SciMLLogging
   SciMLNLSolve
   SciMLOperators
   SciMLPublic
@@ -696,14 +682,12 @@ _jlpackages=(
   Scratch
   SecondQuantizedAlgebra
   SentinelArrays
-  SetRounding
   Setfield
   ShaderAbstractions
   ShiftedArrays
   Showoff
   SignedDistanceFields
   SimpleBufferStream
-  SimpleGraphs
   SimpleNonlinearSolve
   SimplePartitions
   SimplePolynomials
@@ -719,7 +703,6 @@ _jlpackages=(
   SortingAlgorithms
   SparseBandedMatrices
   SparseConnectivityTracer
-  SparseDiffTools
   SparseInverseSubset
   SparseMatricesCSR
   SparseMatrixColorings
@@ -727,7 +710,6 @@ _jlpackages=(
   SpecialFunctions
   SplitApplyCombine
   SplittablesBase
-  StableHashTraits
   StableRNGs
   StackViews
   Static
@@ -798,6 +780,7 @@ _jlpackages=(
   TriplotBase
   TruncatedStacktraces
   Tulip
+  Tullio
   TupleTools
   TypedTables
   URIs
@@ -805,11 +788,9 @@ _jlpackages=(
   UnicodeFun
   UnicodePlots
   Unitful
-  UnitfulLatexify
   Unityper
   UnsafeArrays
   UnsafeAtomics
-  UnsafeAtomicsLLVM
   UnsafePointers
   Unzip
   VectorInterface
@@ -822,14 +803,11 @@ _jlpackages=(
   Vulkan_Loader_jll
   WGLMakie
   Wayland_jll
-  Wayland_protocols_jll
   WeakCacheSets
-  WeakKeyIdDicts
   WeakRefStrings
   WeakValueDicts
   WebP
   WidgetsBase
-  WidthLimitedIO
   WignerSymbols
   WoodburyMatrices
   WorkerUtilities
@@ -851,7 +829,6 @@ _jlpackages=(
   Xorg_libXrandr_jll
   Xorg_libXrender_jll
   Xorg_libpciaccess_jll
-  Xorg_libpthread_stubs_jll
   Xorg_libxcb_jll
   Xorg_libxkbfile_jll
   Xorg_xcb_util_cursor_jll
@@ -878,9 +855,19 @@ _jlpackages=(
   Zygote
   ZygoteRules
   acl_jll
+  aws_c_auth_jll
+  aws_c_cal_jll
+  aws_c_common_jll
+  aws_c_compression_jll
+  aws_c_http_jll
+  aws_c_io_jll
+  aws_c_s3_jll
+  aws_c_sdkutils_jll
+  aws_checksums_jll
   bitshuffle_jll
   brotli_jll
   cddlib_jll
+  dlfcn_win32_jll
   eudev_jll
   fzf_jll
   gdk_pixbuf_jll
@@ -905,6 +892,7 @@ _jlpackages=(
   mtdev_jll
   oneTBB_jll
   pixi_jll
+  s2n_tls_jll
   snappy_jll
   x264_jll
   x265_jll
@@ -912,7 +900,7 @@ _jlpackages=(
 ###=== }} JLPKG_JLNAME_LIST
 )
 pkgname=()
-pkgver=20251010.051732
+pkgver=20260226.053226
 pkgrel=1
 pkgdesc="Precompiled packages for julia-git"
 # This is against the official recommendation but
@@ -930,9 +918,9 @@ license=('GPL')
 depends=(julia-git)
 makedepends=(git julia-git-package-env julia-pkg-scripts makepkg-lint-disable-hook
              blas-openblas blas64-openblas)
-options=('debug' '!strip')
+options=('!debug' '!strip' 'docs' 'libtool' 'staticlibs' 'emptydirs' '!zipman')
 source=(julia-copy-compiled-pkgs.jl)
-sha512sums=('defb7b000385848c2d617422720c452eac87e34959bb18983696dcde8303e101f856fa0b39618ddd7cffbafe24fce183b9f8612a66a7d07e145d3064f09a853f')
+sha512sums=('62c3fb484604126ce94687d240f02b467290f8aed700b01904dcf71049c12dedb969cee677712b7c3582f4675c5f7392710a76902c67fc9c7e2063a79066c8f9')
 
 COMPRESSZST=(zstd -c -T0 -1 -)
 
@@ -994,6 +982,10 @@ if grep -q lint_pkgbuild /usr/bin/makepkg &> /dev/null; then
   package_julia-git-precompiled-packages() {
     true
   }
+  for jlpkg in "${_jlpackages[@]}"; do
+    _pkg="julia-git-${jlpkg,,}"
+    makedepends+=("${_pkg}-src")
+  done
 else
   for jlpkg in "${_jlpackages[@]}"; do
     _pkg="julia-git-${jlpkg,,}"

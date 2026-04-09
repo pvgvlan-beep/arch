@@ -1,6 +1,6 @@
 pkgname=julia-git-simplenonlinearsolve-src
-pkgver=2.7.0
-_commit=bf91c117064dd479d06720fad027bb398a7372d9
+pkgver=2.11.0
+_commit=8b56f44feb9e27e91b3263ce27f742ed258a3e8a
 pkgrel=1
 pkgdesc="SimpleNonlinearSolve.jl"
 url="https://github.com/SciML/SimpleNonlinearSolve.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/NonlinearSolve.jl.git#commit=$_commit")
-sha256sums=('035f25edfd05d45bfc5521a7ed4dfe94b52878bc9de09202cb038bf6abaf800d')
+sha256sums=('4e589214de700ccb504c66b7aa5ef963945ef7b590257fc4ba615df4069e5f17')
 
 package() {
   cd NonlinearSolve.jl/lib/SimpleNonlinearSolve

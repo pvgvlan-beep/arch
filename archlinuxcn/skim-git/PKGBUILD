@@ -1,7 +1,7 @@
 # Maintainer: lilydjwg <lilydjwg@gmail.com>
 # Contributor: Ariel AxionL <axionl@aosc.io>
 pkgname=skim-git
-pkgver=r1303.59f4f48
+pkgver=3.6.2.r3.g349533fa
 pkgrel=1
 pkgdesc="Fuzzy Finder in rust!"
 arch=('x86_64')
@@ -9,20 +9,20 @@ depends=('bash')
 makedepends=('git' 'rust')
 optdepends=("fish: fish keybindings"
             "tmux: fzf-tmux script for launching fzf in a tmux pane"
-	        "vim: plugin"
-	        "zsh: zsh keybindings")
+	    "vim: plugin"
+	    "zsh: zsh keybindings")
 conflicts=("skim")
 provides=("skim")
-url="https://github.com/lotabout/skim"
+url="https://github.com/skim-rs/skim"
 license=('MIT')
-
+options=('!lto')
 source=("$pkgname::git+$url")
 
 sha256sums=('SKIP')
 
 pkgver() {
     cd "$srcdir/$pkgname"
-    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+    git describe --tags | sed -E 's/([^-]*-g)/r\1/;s/-/./g;s/^v//'
 }
 
 build() {

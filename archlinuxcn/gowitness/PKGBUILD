@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=gowitness
-pkgver=3.0.5
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="a golang, web screenshot utility using Chrome Headless"
 arch=("x86_64" "i686")
@@ -10,7 +10,7 @@ license=("GPL-3.0-or-later")
 depends=("chromium")
 makedepends=("go")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-b2sums=('05e8cf7af292d21117b5e12e1b3685f581c96ddbbd2810d034b721bf0cbebe1ed15e14ffe14d281743029feaff5b9e7e1f593c5194d06adc9f9b7fcab6e05ea0')
+b2sums=('3ba6c835fdf50f0f76424b2d0e92a577e749eda6447e8862ce5366e82a38916eaec58d13b79442c225148071456d40291099ce08c10ab4d00d3f01755a6e66ae')
 
 build() {
   cd ${pkgname}-${pkgver}

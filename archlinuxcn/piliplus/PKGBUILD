@@ -2,7 +2,7 @@
 
 pkgname=piliplus
 _srcname=PiliPlus
-pkgver=1.1.4.8
+pkgver=2.0.0.1
 pkgrel=1
 pkgdesc="A third-party Bilibili client developed in Flutter"
 url="https://github.com/bggRGjQaUbCoE/${_srcname}"
@@ -11,7 +11,7 @@ arch=('x86_64')
 depends=('gtk3' 'mpv' 'libayatana-appindicator')
 makedepends=('git' 'clang' 'cmake' 'ninja' 'fvm' 'patchelf')
 source=("git+${url}.git#tag=${pkgver}")
-sha256sums=('fae75e0f8d13162ec97177c47e9ac4aaba9d5505eea2a74e1cb37de0105fe985')
+sha256sums=('80a91613dfb515f4c011d77ce4ba663272c1dd921c5bcf69d41a08cce85efb96')
 
 prepare() {
 	cd "${_srcname}/"
@@ -22,8 +22,11 @@ prepare() {
 
 build() (
 	cd "${_srcname}/"
-	fvm dart lib/scripts/build.dart
-	fvm flutter build linux --no-pub --release
+	fvm flutter build linux --no-pub --release \
+		--dart-define pili.name="${pkgver}" \
+		--dart-define pili.code="$(git rev-list --count HEAD)" \
+		--dart-define pili.hash="$(git rev-parse HEAD)" \
+		--dart-define pili.time="$(date +%s)"
 )
 
 package() {
@@ -44,5 +47,5 @@ package() {
 
 	cd assets
 	install -Dm644 images/logo/logo.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
-	install -Dm644 "linux/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
+	install -Dm644 "linux/com.example.${pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
 }

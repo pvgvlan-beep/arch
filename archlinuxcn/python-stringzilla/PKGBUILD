@@ -2,8 +2,8 @@
 
 _pkgname=StringZilla
 pkgname=python-stringzilla
-pkgver=4.2.0
-pkgrel=1
+pkgver=4.6.0
+pkgrel=2
 pkgdesc='SIMD-accelerated string search, sort, hashes, fingerprints, & edit distances'
 arch=('x86_64')
 url='https://github.com/ashvardanian/StringZilla'
@@ -19,7 +19,7 @@ makedepends=(
   python-wheel
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/ashvardanian/StringZilla/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('7143104a1706cd5fbd2ef939ac4c4cf2ab2964551d33b54e3d711c5e423d2d2dfdb2638dc1987b09c0a9795d03f5a028de835596a1e6ed5fd152567fdd53065e')
+sha512sums=('2255335cffa7f7d46f356646737400efbe261885941f907d22da996309cf1302feb7541c0af3258963fb8adb9123c2ad85de58e620aaa9e83012427565a66d21')
 
 build() {
   cd "${_pkgname}-${pkgver}"

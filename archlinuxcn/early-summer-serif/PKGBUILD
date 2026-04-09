@@ -1,0 +1,111 @@
+# Maintainer: Coelacanthus <uwu@coelacanthus.name>
+
+pkgbase=early-summer-serif
+pkgname=(
+    otf-early-summer-serif
+    ttf-early-summer-serif
+    otf-early-summer-serif-st
+    ttf-early-summer-serif-st
+    otf-early-summer-serif-vf
+    ttf-early-summer-serif-vf
+    otf-early-summer-serif-st-vf
+    ttf-early-summer-serif-st-vf
+    otc-early-summer-serif-vf
+    ttc-early-summer-serif-vf
+    ttf-early-summer-serif-screen
+    ttf-early-summer-serif-screen-st
+    ttc-early-summer-serif-screen
+)
+pkgver=1.008
+pkgrel=1
+pkgdesc='初夏明朝體：一款接近傳統印刷體的中文字型，基於思源宋體。'
+url='https://github.com/GuiWonder/EarlySummerSerif'
+arch=('any')
+license=('OFL-1.1')
+source=(
+    $pkgbase-$pkgver-EarlySummerSerifOTF.zip::$url/releases/download/$pkgver/EarlySummerSerifOTF.zip
+    $pkgbase-$pkgver-EarlySummerSerifOTFTTC.zip::$url/releases/download/$pkgver/EarlySummerSerifOTFTTC.zip
+    $pkgbase-$pkgver-EarlySummerSerifScreen.zip::$url/releases/download/$pkgver/EarlySummerSerifScreen.zip
+    $pkgbase-$pkgver-EarlySummerSerifScreenTTC.zip::$url/releases/download/$pkgver/EarlySummerSerifScreenTTC.zip
+    $pkgbase-$pkgver-EarlySummerSerifSTOTF.zip::$url/releases/download/$pkgver/EarlySummerSerifSTOTF.zip
+    $pkgbase-$pkgver-EarlySummerSerifSTScreen.zip::$url/releases/download/$pkgver/EarlySummerSerifSTScreen.zip
+    $pkgbase-$pkgver-EarlySummerSerifSTTTF.zip::$url/releases/download/$pkgver/EarlySummerSerifSTTTF.zip
+    $pkgbase-$pkgver-EarlySummerSerifSTVF.zip::$url/releases/download/$pkgver/EarlySummerSerifSTVF.zip
+    $pkgbase-$pkgver-EarlySummerSerifTTF.zip::$url/releases/download/$pkgver/EarlySummerSerifTTF.zip
+    $pkgbase-$pkgver-EarlySummerSerifTTFTTC.zip::$url/releases/download/$pkgver/EarlySummerSerifTTFTTC.zip
+    $pkgbase-$pkgver-EarlySummerSerifVF.zip::$url/releases/download/$pkgver/EarlySummerSerifVF.zip
+    $pkgbase-$pkgver-EarlySummerSerifVFTTC.zip::$url/releases/download/$pkgver/EarlySummerSerifVFTTC.zip
+)
+b2sums=('76e5524bc3ab8cf35d07a3b5f37f43638b78be775f69d76a5d3b1986f5ee0e7e03864218d46cbcf764309a919b8157a418ae01820bd273ac36f2cae9c8313a26'
+        '5696edc0e5a7860598ca449eccf4db809ca599ae432cd92510d140afa568e366b58b69ffb55e6f9f6f46ecdfce18bf3a0b5c7f2602c10a3910e06059b1659c8f'
+        '2e62440e850e72fdeb8596ee9647552df9a131b41b4d9d45c0d04833ba299c3ab1b545b6a9b035938131c33b0f01030f4307da1d604f4502ea2eda1a0e9177b1'
+        'a22bc66578f438163d0c9ba6b3688ec812eb00bf2442ebf96734e9e3e81add30933bca255b5c578fcddc1cc32326902f54e14bff217313983bf3a2ea9a3f79fa'
+        '0751b5c876d9114dab44b27a09c2102d5ea0fa8b3c37d24bc1d9255d3fead189a5651818f5a0660dff301f61c4c45a09a6185a6f90c7499a93170bfcf1c33d1c'
+        '6bc2b80f6ff739d5fb7eb43c77a2c39ef8edf814725f2b3b87b716aa0c885d0548ac16fd07a6b4f3d6d127e0850f09aa96a66e2b5f43dcf73469204ddd20ca6a'
+        'ea5e860edb71daedc4a76679a79a596a3895acca86ce3787f7faea3a99bdca70ee9f4d3e74f5971cc0d9baa100b2f38a4a558aa6fd9ed57ba90edb302195452d'
+        '80cd712d631e3b4dd56b460a1a097cdbfc0ba96f1ad95c04c9fc1ba85774e2ded9e5f45e4980b164d4ac7f3f2e06b64718bd9d6aaf24ec2913fec84a4e10b50a'
+        '14ce4832340b5c9587801043faf7b56c129157e47517d15afda6986059dca36c4ad0f64a1f4b0a3f61e6651f2fbf42040fa24b3b50d909e0bee4441413766145'
+        '2153909fcc2119b19c8b4b5104402592d9b23fd707644f6d056bd77335b5d7cb58a79f9cfc1319f2774485122092a2b068f3d2457e32c59846ac7975225a6cec'
+        '40908f510ebd9b97ad5d98a7bc77a697486bf6a500811182f075b5eeb653f49dcda2a5eb9c38972442bccaba16fb16578dd5c5ba4e2e68796ea35318af3c1088'
+        '698d1733abd2a3b9e2459c6bbe972a97146ed5e4dd834b1a22d4a78f49cc4a703c8e8eecae89b5b26c611cf10df22516bddc4b830be62f66fd4af21df3119e25')
+
+package_otf-early-summer-serif() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/OTF/$pkgname" EarlySummerSerif-*.otf
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-Screen.*
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-VF.*
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttf-early-summer-serif() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerif-*.ttf
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-Screen.*
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-VF.*
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_otf-early-summer-serif-st() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/OTF/$pkgname" EarlySummerSerifST-*.otf
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-Screen.*
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-VF.*
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttf-early-summer-serif-st() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerifST-*.ttf
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-Screen.*
+    rm -f "$pkgdir/usr/share/fonts/OTF/$pkgname"/*-VF.*
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_otf-early-summer-serif-vf() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/OTF/$pkgname" EarlySummerSerif-VF.otf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttf-early-summer-serif-vf() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerif-VF.ttf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_otf-early-summer-serif-st-vf() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/OTF/$pkgname" EarlySummerSerifST-VF.otf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttf-early-summer-serif-st-vf() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerifST-VF.ttf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_otc-early-summer-serif-vf() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/OTF/$pkgname" EarlySummerSerif-VF.otf.ttc
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttc-early-summer-serif-vf() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerif-VF.ttf.ttc
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttf-early-summer-serif-screen() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerif-Screen.ttf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttf-early-summer-serif-screen-st() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerifST-Screen.ttf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}
+package_ttc-early-summer-serif-screen() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF/$pkgname" EarlySummerSerif-Screen.ttc
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
+}

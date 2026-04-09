@@ -3,7 +3,7 @@
 # Contributor: nirnakinho <aur at dominikbodi dot de>
 
 pkgname=dnscontrol
-pkgver=4.25.0
+pkgver=4.36.0
 pkgrel=2
 pkgdesc="Synchronize your DNS to multiple providers from a simple DSL"
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/StackExchange/$pkgname/archive/v$pkgver.tar.gz")
-b2sums=('a3722e8106cdd372e2c5a6c6a4d4adf602be3b40df3aeed9a7fc6e4a3ab2140843b8eea607221106dc601fc7347953a6337d2a4219a32105d796de295106a409')
+b2sums=('431f3c9dd990055152e8b38667e632f37cbefdaddc35b37879b9a68ab820405f9b4ba124904eb0797e1137030d0870e3c48f75d881f98c172ef85ecc9f6bb32a')
 
 prepare(){
     cd "$pkgname-$pkgver"

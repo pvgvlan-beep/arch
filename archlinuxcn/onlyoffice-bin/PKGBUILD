@@ -2,7 +2,7 @@
 # Contributor: Mikalai Ramanovich < narod.ru: nikolay.romanovich >
 
 pkgname=onlyoffice-bin
-pkgver=9.0.4
+pkgver=9.3.1
 pkgrel=1
 pkgdesc='An office suite that combines text, spreadsheet and presentation editors'
 arch=('x86_64')
@@ -19,7 +19,7 @@ conflicts=('onlyoffice')
 options=('!strip' '!emptydirs')
 source=("onlyoffice-desktopeditors-${CARCH}-${pkgver}.deb"::"https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v${pkgver}/onlyoffice-desktopeditors_amd64.deb")
 noextract=("onlyoffice-desktopeditors-${CARCH}-${pkgver}.deb")
-sha256sums=('c0ee2df6513b8079aee35fd0da5607559bbfa05c1a04b63606776899a15d621a')
+sha256sums=('2fdda24d2efe65528d0aabad0633d868f22f67cf1567f8df39e72cba24f6af24')
 
 prepare() {
     mkdir -p "onlyoffice-${pkgver}"

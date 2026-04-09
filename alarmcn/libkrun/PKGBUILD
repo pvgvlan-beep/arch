@@ -1,8 +1,10 @@
 # Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Maintainer: Christian Heusel <gromit@archlinux.org>
 # Contributor: hexchain <arch at hexchain.org>
+
 pkgname=libkrun
-pkgver=1.14.0
-pkgrel=2
+pkgver=1.17.4
+pkgrel=1
 pkgdesc="A dynamic library providing Virtualization-based process isolation capabilities"
 url='https://github.com/containers/libkrun'
 arch=(aarch64 x86_64)
@@ -10,19 +12,19 @@ license=('Apache-2.0')
 makedepends=('cargo' 'patchelf' 'clang')
 depends=('glibc' 'gcc-libs' 'libkrunfw' 'pipewire' 'virglrenderer')
 source=("https://github.com/containers/libkrun/archive/refs/tags/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('6e568ce7371f554653eff591506250741e1ffad0fb19abd26202b89d7eefcd17')
+sha256sums=('2708a3c207c5493ee02de1781836c2511e54eb280633fcc7058fee983a6c2fe3')
 
 prepare() {
   cd "$pkgname-$pkgver"
 
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
   cd "$pkgname-$pkgver"
 
   export ZSTD_SYS_USE_PKG_CONFIG=1
-  make GPU=1 BLK=1 NET=1 SND=1 VERBOSE=1
+  make BLK=1 NET=1 EFI=0 GPU=1 SND=1 INPUT=1 VERBOSE=1
 }
 
 package() {

@@ -6,7 +6,7 @@
 
 pkgname=kdenlive-git
 _pkgname=${pkgname%-git}
-pkgver=25.11.70.r22738
+pkgver=26.07.70.r23527
 pkgrel=1
 pkgdesc="A non-linear video editor for Linux using the MLT video framework. KF5 Frameworks (Latest Applications GIT Version)"
 arch=('i686' 'x86_64')
@@ -45,6 +45,9 @@ depends=('breeze-icons'
          'qt6-svg'
          'solid'
          'qqc2-desktop-style'
+	 'opentimelineio'
+	 'imath'
+	 'kddockwidgets'
 )
 makedepends=('git'
              'doxygen'
@@ -62,7 +65,6 @@ optdepends=('ffmpeg: for FFmpeg plugin'
 	'mediainfo: for exif information'
 	'oxygen-icons: optional for xfce'
 	'breeze-icons: otional for default theme'
-	'opentimelineio: interchange format for editorial timeline information'
 	'python-setuptools: for python modules'
 	'python-vosk-bin: open source speech recognition')
 provides=("${_pkgname}")

@@ -1,6 +1,6 @@
 pkgname=julia-git-pythoncall-src
-pkgver=0.9.28
-_commit=71666ca0a30eafee2456a191fa2490cdd0b0ed22
+pkgver=0.9.31
+_commit=be1634298ff27633bc3b4ce414526100bad2fe2c
 pkgrel=1
 pkgdesc="PythonCall.jl"
 url="https://github.com/JuliaPy/PythonCall.jl.git"
@@ -10,7 +10,7 @@ makedepends=(git julia-pkg-scripts)
 depends=(julia-git python)
 source=("git+https://github.com/JuliaPy/PythonCall.jl.git#commit=$_commit"
         0001-Patch-for-ArchLinux-package.patch)
-sha256sums=('42a33bb7c5689497a60a6cdd32bcb1c3cdf5e59b1f994b302f45a27d2355b742'
+sha256sums=('a356f57902c593291f7f5d95bca890a08ae20569ac3930e0f55288a41b8608a0'
             'cc7681430488984a8a16be908d6b7408bc4d0096c5e594179f95dc080c397bc3')
 
 prepare() {

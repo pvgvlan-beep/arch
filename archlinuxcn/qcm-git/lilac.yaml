@@ -13,12 +13,14 @@ post_build_script: |
 repo_depends:
   - cubeb-git
   - qcmbackend-git
+  - qmlmaterial-git
 
 update_on:
   - source: github
     github: hypengw/Qcm
 
   - alias: qt6-base
+  - alias: fmt
 
   - source: alpm
     alpm: ffmpeg

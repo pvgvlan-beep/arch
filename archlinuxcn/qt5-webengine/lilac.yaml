@@ -1,0 +1,11 @@
+maintainers:
+  - github: hubutui
+
+build_prefix: extra-x86_64
+
+repo_depends:
+  - qt5-webchannel
+
+update_on:
+  - source: manual
+    manual: 5.15.19

@@ -1,7 +1,7 @@
 # Maintainer: Taran Lynn <taranlynn0gmail.com>
 pkgname=swaybg-git
 _pkgname=swaybg
-pkgver=r147.1bf721f
+pkgver=r149.a59ea3d
 pkgrel=1
 license=("MIT")
 pkgdesc="Wallpaper tool for Wayland compositors"

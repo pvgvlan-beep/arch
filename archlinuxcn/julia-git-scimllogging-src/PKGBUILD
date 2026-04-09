@@ -1,0 +1,18 @@
+pkgname=julia-git-scimllogging-src
+pkgver=1.9.1
+_commit=3ab86e696d4decad4e2248727b8a2bf4abad2c30
+pkgrel=1
+pkgdesc="SciMLLogging.jl"
+url="https://github.com/SciML/SciMLLogging.jl.git"
+arch=('any')
+license=('MIT')
+makedepends=(git julia-pkg-scripts)
+depends=(julia-git)
+source=("git+https://github.com/SciML/SciMLLogging.jl.git#commit=$_commit")
+sha256sums=('ea51ccbf16ab792959833cf0a2976d904394f49946a2bf33a4814feeb5be8bbf')
+
+package() {
+  cd SciMLLogging.jl
+
+  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh SciMLLogging "${pkgdir}" "${pkgname}" julia-git
+}

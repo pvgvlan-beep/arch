@@ -3,7 +3,7 @@
 # Contributor: Daniel Larsson <znixen@live.se>
 
 pkgname=patool
-pkgver=4.0.1
+pkgver=4.0.4
 pkgrel=1
 pkgdesc="portable command line archive file manager"
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=(
 	"zstd: extracting ZSTANDARD files"
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/wummel/${pkgname}/archive/${pkgver}.tar.gz")
-sha256sums=('b2318250efacb0aa548f3bbc919a77a378988eedd7afcc97b0a2434b93a2dc80')
+sha256sums=('ac9cebc3cf0d737906a0ed9ba37f4f722c2c5b7ae9d3c748c31aaefc3432f318')
 
 build() {
 	cd "${pkgname}-${pkgver}/"

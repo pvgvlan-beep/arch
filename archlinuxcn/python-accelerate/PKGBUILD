@@ -1,7 +1,7 @@
 # Maintainer: jzbor <zborof at posteo dot de>
 pkgname=python-accelerate
 _name=${pkgname#python-}
-pkgver=1.10.1
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="Train and use PyTorch models with multi-GPU, TPU, mixed-precision"
 arch=(any)
@@ -28,7 +28,7 @@ backup=()
 options=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 noextract=()
-sha512sums=('7005f6e7b51afd5664d29b21e4243822d4376eafa15fdab7f1b87f24565e72b21656efdd26ed23eced98781adcde785872035433de58d97aeed15224b147d939')
+sha512sums=('bd6170a8dc038263849251c6a8f5845b2ac325571f63b65d325ae55a3b1558e1141fa5a02e433406abb09acbd35df43f1218ba23485f112d42f977ee3077a519')
 validpgpkeys=()
 
 build() {

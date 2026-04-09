@@ -1,6 +1,6 @@
 pkgname=julia-git-pdmats-src
-pkgver=0.11.35
-_commit=b4c2257b6331d6ba53a85fa6a0eed588bb7c1435
+pkgver=0.11.37
+_commit=61c65b16a5be57ed8565fa44d7b851883282302c
 pkgrel=1
 pkgdesc="PDMats.jl"
 url="https://github.com/JuliaStats/PDMats.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaStats/PDMats.jl.git#commit=$_commit")
-sha256sums=('b0c695a411f43ad2fc4f65df74b21b075d1674aa5a9d333a860cf79c27dc5fea')
+sha256sums=('30cd04152c07931b359a05278da92d1e4c0b453355401c7ef4f3a86febb6ef21')
 
 package() {
   cd PDMats.jl

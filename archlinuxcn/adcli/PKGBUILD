@@ -1,20 +1,25 @@
 # Maintainer: Mantas Mikulėnas <grawity@gmail.com>
 pkgname=adcli
-pkgver=0.9.2
+pkgver=0.9.3.1.r1.g9c31bb0
 pkgrel=1
 pkgdesc="Active Directory account management tool"
 arch=(i686 x86_64)
 url="https://gitlab.freedesktop.org/realmd/adcli"
-license=(GPL-3.0-or-later)
-depends=(cyrus-sasl-gssapi krb5 libldap)
-makedepends=(docbook-xml docbook-xsl git xmlto)
-_commit=8e88e3590a19006362ea8b8dfdc18bb88b3cb3b5
-source=("git+https://gitlab.freedesktop.org/realmd/adcli.git#commit=$_commit")
-sha256sums=('SKIP')
-#source=("https://www.freedesktop.org/software/realmd/releases/$pkgname-$pkgver.tar.gz"
-#        "https://www.freedesktop.org/software/realmd/releases/$pkgname-$pkgver.tar.gz.sig")
-#sha256sums=('72f6db406e35d96de2bdc413a5ed69f28a4a735c08670c6556713c3f83921aa4'
-#            'SKIP')
+license=(GPL3)
+depends=(
+  cyrus-sasl-gssapi
+  krb5
+  libldap
+)
+makedepends=(
+  docbook-xml
+  docbook-xsl
+  git
+  smbclient   # optional, for offline join support
+  xmlto
+)
+source=("git+https://gitlab.freedesktop.org/realmd/adcli.git#commit=9c31bb06590f2d96a2d6d8ce87dc3273c283a671")
+sha256sums=('bc7c82d1f81d57a508ddbe6345be8d9c7865fb62b963715e138b786b4d1b38e1')
 validpgpkeys=('C0F67099B808FB063E2C81117BFB1108D92765AF')
 
 pkgver() {
@@ -30,9 +35,10 @@ prepare() {
 build() {
   cd "$pkgname"
   ./configure \
-    --prefix=/usr           \
-    --sbindir=/usr/bin      \
-    --sysconfdir=/etc       ;
+    --prefix=/usr             \
+    --sbindir=/usr/bin        \
+    --sysconfdir=/etc         \
+    --disable-selinux-support ;
   make
 }
 

@@ -4,7 +4,7 @@ maintainers:
   - github: moetayuko
 
 pre_build_script: |
-    aur_pre_build(maintainers=["moetayuko", "q234rty"])
+    aur_pre_build(maintainers=["moetayuko", "q234rty", "Integral"])
     add_replaces(["hyprland-nvidia-hidpi-git"])
 
 post_build: aur_post_build
@@ -16,6 +16,8 @@ repo_depends:
   - hyprlang-git
   - hyprgraphics-git
   - hyprutils-git
+  - hyprland-guiutils-git
+  - hyprwire-git
 
 repo_makedepends:
   - hyprwayland-scanner-git

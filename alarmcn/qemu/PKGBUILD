@@ -26,8 +26,8 @@ pkgname=(
   qemu-vmsr-helper
   qemu-{base,desktop,emulators-full,full}
 )
-pkgver=10.1.0
-pkgrel=1
+pkgver=10.2.0
+pkgrel=3
 pkgdesc="A generic and open source machine emulator and virtualizer"
 arch=(aarch64 x86_64)
 url="https://www.qemu.org/"
@@ -66,7 +66,7 @@ makedepends=(
   curl
   dtc
   fuse3
-  gcc-libs
+  libgcc
   gdk-pixbuf2
   glib2
   glib2-devel
@@ -134,9 +134,9 @@ source=(
   65-kvm.rules
   99-qemu-guest-agent.rules
   $pkgbase-8.1.1-static_regression.patch
-  $pkgbase-9.2.2-libnfs6.patch
+  $pkgbase-10.2.0-libnfs6.patch
 )
-sha512sums=('20552a524b6b298181df1af7084b470ded3fe8d1505f05011dda3c33cbc3d91f518ce026b44ba1a8b7f34c64ae81afddceda383066f4772a3a2a6333a2638caf'
+sha512sums=('cd910090cf8146fdd30151bded8bebe43d9e7fce8b84d9f87130a99d0bd908f310f4bef5484b53a56c29dd7a08410890d02d0a7ab90ce6af73522ff8ba5b364e'
             'SKIP'
             '7b412ffa5dcda47b0a4ec9e2c5e5e1d9eaaaf0a087b7ea3ead3e706ba4c9cafb919beadd088a0299b6f7aab753b81a5eafb545b4842ee5f26646d16544dd02a7'
             '6e838773d63ae0ffdffe2b891bf611d8f5f3c67a9bc4cbbedf8363c150c2c9971c8e44d92270bc581af40eb0ece02192760bcdd6aee229fff55635f3a4825afa'
@@ -144,8 +144,8 @@ sha512sums=('20552a524b6b298181df1af7084b470ded3fe8d1505f05011dda3c33cbc3d91f518
             'bdf05f99407491e27a03aaf845b7cc8acfa2e0e59968236f10ffc905e5e3d5e8569df496fd71c887da2b5b8d1902494520c7da2d3a8258f7fd93a881dd610c99'
             '93b905046fcea8a0a89513b9259c222494ab3b91319dde23baebcb40dc17376a56661b159b99785d6e816831974a0f3cbd7b2f7d89e5fc3c258f88f4492f3839'
             'c7d086a951e9a378434ea95a843a4b01f0eb2ae430135a81365147cf6806a7ba1b49014a3aa66904970853ba84a4a28dbaded7bccb99a0bc3730572c80fb8b12'
-            '7949b1435ed979836c59149b4b06b80fe14fa89ef12d1e027860df392e2ffdaf4a0f881021f80b4ee56e8657068bf7f2c6415c9891f34c32228b9d35e9359c8f')
-b2sums=('025012e73cdd2468b1b0fdef9b34aae41893780cfcad0d52c05e7f67ff7a9969c8c596f006b8a7e6f1b59e39da8fdec07d6f241911c604502755acd26bb750b6'
+            '7a01af6146658939aa2576eb888df3a1c22f321cfba0a3c6edc0e1c66e1c30d47b800420b328c655c0c1fda549eccf5cfa798441bcea0778249306bbc4f41f13')
+b2sums=('f0522a35221fbb4b2b2703c3a75be663e13a10357816ea60562323481c41bb18a93bf7202697df8a8b8f44e7685299ab3ffdc6bb791d785d8e4146658134d600'
         'SKIP'
         'b1eca364aa60f130ff5e649f5d004d3fcb75356d3421a4542efdfc410d39b40d9434d15e1dd7bbdbd315cb72b5290d3ea5f77f9c41961a5601cd28ef7bbe72e8'
         '2102e4a34e11e406e9606c97e026e7b92e887e296a7f77b9cede1b37119d0df33735f3588628167b2b8e32244c196c491bfab623e2caddac9014d445aa2a6d98'
@@ -153,13 +153,13 @@ b2sums=('025012e73cdd2468b1b0fdef9b34aae41893780cfcad0d52c05e7f67ff7a9969c8c596f
         '3559fe9c4f744194939770047a0a02d07ff791c845a80726d0bc7b8c4801ed5f11150e7d5adab813844b3dab1cf38c3a5a87fb6efbb8fc9dccdda9fa56409ed8'
         'a9a2bdfeeb44eb86cbe88ac7c65f72800bdb2fd5cecb02f3a258cf9470b52832180aab43c89d481f7fd4d067342a9a27dd6c8a94d625b95d6e2b912e47d274e7'
         '209ec05e161d157aaa08a9fcbea45cf87aa22fe9360f9b3c477a78a274e4ecee989c16121f9e6b7765bb479c9db718c98db047c27fd426c127c4c95e28877a16'
-        '16fe3a16eb874a69324ae42ba9f96deacb832e8cf9123cafb7f5148fbc3c84a2c78876b8fc62b9b9abefabfcfdcdbcfc1955040368d4dc1b3d4ccd719ec9b410')
+        '18f05db5082752daef3c98f7fc996cd4ffc4ba5c282704997a40b916d3984bb999ed2bc6c66ff04f03834b1c6ff6474988b85e3752e5409bf8b3149f6986661b')
 validpgpkeys=('CEACC9E15534EBABB82D3FA03353C9CEF108B584') # Michael Roth <flukshun@gmail.com>
 
 _qemu_system_deps=(
   capstone
   fuse3
-  gcc-libs
+  libgcc
   glibc
   glib2 libgio-2.0.so libglib-2.0.so libgmodule-2.0.so
   gnutls
@@ -222,7 +222,6 @@ _qemu_desktop_optdepends=(
   'qemu-tests: for QEMU tests'
   'qemu-tools: for QEMU tools'
   'qemu-user: for user mode emulation of QEMU targets'
-  'qemu-vmsr-helper: for accessing the Running Average Power Limit (RAPL) MSR'
 )
 
 _qemu_base_optdepends=(
@@ -289,7 +288,7 @@ prepare() {
   patch -Np1 -d $pkgbase-$pkgver -i ../$pkgbase-8.1.1-static_regression.patch
 
   # support libnfs 6 (LIBNFS_API_V2)
-  patch -Np1 -d $pkgbase-$pkgver -i ../$pkgbase-9.2.2-libnfs6.patch
+  patch -Np1 -d $pkgbase-$pkgver -i ../$pkgbase-10.2.0-libnfs6.patch
 
   # extract licenses for TCG
   sed -n '1,23p' $pkgbase-$pkgver/tcg/tcg-internal.h > tcg.LICENSE.MIT.txt
@@ -394,7 +393,7 @@ package_qemu-common() {
     --preserve-argv0 yes
   )
 
-  depends=(gcc-libs glibc glib2 libglib-2.0.so libgmodule-2.0.so hicolor-icon-theme libcap-ng libcap-ng.so numactl libnuma.so)
+  depends=(glibc glib2 libgcc libglib-2.0.so libgmodule-2.0.so hicolor-icon-theme libcap-ng libcap-ng.so)
   backup=(
     etc/$pkgbase/bridge.conf
     etc/sasl2/$pkgbase.conf
@@ -554,7 +553,7 @@ package_qemu-common() {
     _pick qemu-system-ppc usr/bin/qemu-system-ppc{,64}
     _pick qemu-system-ppc usr/share/man/man1/qemu-system-ppc{,64}.1*
 
-    _pick qemu-system-ppc-firmware usr/share/qemu/dtb/{bamboo,canyonlands}.dtb
+    _pick qemu-system-ppc-firmware usr/share/qemu/dtb/{bamboo,canyonlands,pegasos{1,2}}.dtb
     # NOTE: needs to be replaced by openbios
     _pick qemu-system-ppc-firmware usr/share/qemu/openbios-ppc
     _pick qemu-system-ppc-firmware usr/share/qemu/pnv-pnor.bin
@@ -563,7 +562,7 @@ package_qemu-common() {
     # NOTE: needs to be replaced by slof
     _pick qemu-system-ppc-firmware usr/share/qemu/slof.bin
     _pick qemu-system-ppc-firmware usr/share/qemu/u-boot.e500
-    _pick qemu-system-ppc-firmware usr/share/qemu/u-boot-sam460-20100605.bin
+    _pick qemu-system-ppc-firmware usr/share/qemu/u-boot-sam460.bin
 
     _pick qemu-system-riscv usr/bin/qemu-system-riscv{32,64}
     _pick qemu-system-riscv usr/share/man/man1/qemu-system-riscv{32,64}.1*
@@ -623,6 +622,9 @@ package_qemu-common() {
     _pick qemu-vhost-user-gpu usr/lib/qemu/vhost-user-gpu
     _pick qemu-vhost-user-gpu usr/share/qemu/vhost-user/50-qemu-gpu.json
 
+    if [[ -e usr/bin/qemu-vmsr-helper ]]; then
+      _pick qemu-vmsr-helper usr/bin/qemu-vmsr-helper
+    fi
   )
 }
 
@@ -635,14 +637,14 @@ package_qemu-audio-alsa() {
 
 package_qemu-audio-dbus() {
   pkgdesc="QEMU D-Bus audio driver"
-  depends=(gcc-libs glib2 libgio-2.0.so libgobject-2.0.so libglib-2.0.so glibc qemu-common=$pkgver-$pkgrel)
+  depends=(glib2 libgio-2.0.so libgcc libgobject-2.0.so libglib-2.0.so glibc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-audio-jack() {
   pkgdesc="QEMU JACK audio driver"
-  depends=(gcc-libs glibc jack libjack.so qemu-common=$pkgver-$pkgrel)
+  depends=(glibc jack libgcc libjack.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -663,7 +665,7 @@ package_qemu-audio-pa() {
 
 package_qemu-audio-pipewire() {
   pkgdesc="QEMU PipeWire audio driver"
-  depends=(gcc-libs glibc libpipewire libpipewire-0.3.so qemu-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libpipewire libpipewire-0.3.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -684,7 +686,7 @@ package_qemu-audio-spice() {
 
 package_qemu-block-curl() {
   pkgdesc="QEMU curl block driver"
-  depends=(curl libcurl.so gcc-libs glibc qemu-common=$pkgver-$pkgrel)
+  depends=(curl libcurl.so glibc libgcc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -698,35 +700,35 @@ package_qemu-block-dmg() {
 
 package_qemu-block-gluster() {
   pkgdesc="QEMU Gluster block driver"
-  depends=(gcc-libs glibc glusterfs qemu-common=$pkgver-$pkgrel)
+  depends=(glibc glusterfs libgcc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-block-iscsi() {
   pkgdesc="QEMU iSCSI block driver"
-  depends=(gcc-libs glibc libiscsi qemu-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libiscsi qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-block-nfs() {
   pkgdesc="QEMU NFS block driver"
-  depends=(gcc-libs glibc libnfs qemu-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libnfs qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-block-ssh() {
   pkgdesc="QEMU SSH block driver"
-  depends=(gcc-libs glibc libssh libssh.so qemu-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libssh libssh.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-chardev-baum() {
   pkgdesc="QEMU Baum chardev driver"
-  depends=(brltty libbrlapi.so gcc-libs glibc qemu-common=$pkgver-$pkgrel)
+  depends=(brltty libbrlapi.so glibc libgcc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -746,7 +748,7 @@ package_qemu-docs() {
 
 package_qemu-guest-agent() {
   pkgdesc="QEMU Guest Agent"
-  depends=(gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc liburing liburing.so numactl libnuma.so sh systemd-libs libudev.so)
+  depends=(glib2 libglib-2.0.so libgcc libgmodule-2.0.so glibc liburing liburing.so numactl libnuma.so sh systemd-libs libudev.so)
   backup=(
     etc/$pkgbase/$pkgbase-ga.conf
     etc/$pkgbase/fsfreeze-hook
@@ -763,7 +765,7 @@ package_qemu-guest-agent() {
 
 package_qemu-hw-display-qxl() {
   pkgdesc="QEMU QXL display device"
-  depends=(gcc-libs glibc pixman libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so)
+  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-spice-core=$pkgver-$pkgrel spice libspice-server.so)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -777,14 +779,14 @@ package_qemu-hw-display-virtio-gpu() {
 
 package_qemu-hw-display-virtio-gpu-rutabaga() {
   pkgdesc="QEMU virtio-gpu-rutabaga display device"
-  depends=(gcc-libs glibc pixman libpixman-1.so qemu-common=$pkgver-$pkgrel rutabaga-ffi)
+  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel rutabaga-ffi)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-hw-display-virtio-gpu-gl() {
   pkgdesc="QEMU virtio-gpu-gl display device"
-  depends=(gcc-libs glibc qemu-common=$pkgver-$pkgrel virglrenderer)
+  depends=(glibc libgcc qemu-common=$pkgver-$pkgrel virglrenderer)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1037,7 +1039,7 @@ package_qemu-system-xtensa() {
 
 package_qemu-hw-uefi-vars() {
   pkgdesc="QEMU UEFI vars handling"
-  depends=(gcc-libs glibc gnutls qemu-common=$pkgver-$pkgrel)
+  depends=(glibc gnutls libgcc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1051,28 +1053,28 @@ package_qemu-hw-usb-host() {
 
 package_qemu-hw-usb-redirect() {
   pkgdesc="QEMU usbredir device"
-  depends=(gcc-libs glibc qemu-common=$pkgver-$pkgrel usbredir)
+  depends=(glibc libgcc qemu-common=$pkgver-$pkgrel usbredir)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-hw-usb-smartcard() {
   pkgdesc="QEMU USB smartcard device"
-  depends=(gcc-libs libcacard glib2 libglib-2.0.so glibc qemu-common=$pkgver-$pkgrel)
+  depends=(libcacard glib2 libgcc libglib-2.0.so glibc qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-img() {
   pkgdesc="QEMU tooling for manipulating disk images"
-  depends=(fuse3 gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc gnutls libaio liburing liburing.so numactl libnuma.so pam libpam.so zlib zstd libzstd.so)
+  depends=(fuse3 glib2 libgcc libglib-2.0.so libgmodule-2.0.so glibc gnutls libaio liburing liburing.so numactl libnuma.so pam libpam.so zlib zstd libzstd.so)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-pr-helper() {
   pkgdesc="QEMU persistent reservation utility"
-  depends=(gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc gnutls libcap-ng libcap-ng.so liburing liburing.so multipath-tools numactl libnuma.so pam libpam.so qemu-common=$pkgver-$pkgrel systemd-libs)
+  depends=(glib2 libgcc libglib-2.0.so libgmodule-2.0.so glibc gnutls libcap-ng libcap-ng.so liburing liburing.so multipath-tools numactl libnuma.so pam libpam.so qemu-common=$pkgver-$pkgrel systemd-libs)
   mv -v $pkgname/* "$pkgdir"
   install -vDm 644 $pkgbase-$pkgver/contrib/systemd/$pkgname.{service,socket} -t "$pkgdir/usr/lib/systemd/system/"
   _install_licenses
@@ -1087,7 +1089,7 @@ package_qemu-tests() {
 
 package_qemu-tools() {
   pkgdesc="QEMU tools"
-  depends=(curl libcurl.so gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc libxkbcommon libxkbcommon.so numactl libnuma.so python qemu-common=$pkgver-$pkgrel)
+  depends=(curl libcurl.so glib2 libgcc libglib-2.0.so libgmodule-2.0.so glibc libxkbcommon libxkbcommon.so python qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   install -vDm 644 $pkgbase-$pkgver/scripts/dump-guest-memory.py -t "$pkgdir/usr/share/$pkgbase/"
   install -vDm 755 $pkgbase-$pkgver/scripts/simpletrace.py -t "$pkgdir/usr/share/$pkgbase/"
@@ -1099,14 +1101,14 @@ package_qemu-tools() {
 
 package_qemu-ui-curses() {
   pkgdesc="QEMU curses UI driver"
-  depends=(gcc-libs glib2 libglib-2.0.so glibc ncurses libncursesw.so qemu-common=$pkgver-$pkgrel)
+  depends=(glib2 libgcc libglib-2.0.so glibc ncurses libncursesw.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-ui-dbus() {
   pkgdesc="QEMU D-Bus UI driver"
-  depends=(gcc-libs glib2 libgio-2.0.so libgobject-2.0.so libglib-2.0.so glibc libepoxy pixman libpixman-1.so qemu-common=$pkgver-$pkgrel)
+  depends=(glib2 libgcc libgio-2.0.so libgobject-2.0.so libglib-2.0.so glibc libepoxy pixman libpixman-1.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1139,7 +1141,7 @@ package_qemu-ui-gtk() {
 
 package_qemu-ui-opengl() {
   pkgdesc="QEMU OpenGL UI driver"
-  depends=(gcc-libs glibc libepoxy mesa pixman libpixman-1.so qemu-common=$pkgver-$pkgrel)
+  depends=(glibc libgcc libepoxy mesa pixman libpixman-1.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
@@ -1160,14 +1162,14 @@ package_qemu-ui-spice-app() {
 
 package_qemu-ui-spice-core() {
   pkgdesc="QEMU spice core UI driver"
-  depends=(gcc-libs glibc pixman libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-opengl=$pkgver-$pkgrel spice libspice-server.so)
+  depends=(glibc pixman libgcc libpixman-1.so qemu-common=$pkgver-$pkgrel qemu-ui-opengl=$pkgver-$pkgrel spice libspice-server.so)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-user() {
   pkgdesc="QEMU user mode emulation"
-  depends=(capstone gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc gnutls libelf liburing liburing.so numactl libnuma.so qemu-common=$pkgver-$pkgrel zlib)
+  depends=(capstone glib2 libgcc libglib-2.0.so libgmodule-2.0.so glibc gnutls libelf liburing liburing.so numactl libnuma.so qemu-common=$pkgver-$pkgrel zlib)
   optdepends=('qemu-user-binfmt: for binary format rules')
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
@@ -1200,16 +1202,16 @@ package_qemu-user-static-binfmt() {
 
 package_qemu-vhost-user-gpu() {
   pkgdesc="QEMU vhost-user-gpu display device"
-  depends=(gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc pixman libepoxy libpixman-1.so mesa numactl libnuma.so qemu-common=$pkgver-$pkgrel virglrenderer)
+  depends=(glib2 libgcc libglib-2.0.so libgmodule-2.0.so glibc pixman libepoxy libpixman-1.so mesa numactl libnuma.so qemu-common=$pkgver-$pkgrel virglrenderer)
   mv -v $pkgname/* "$pkgdir"
   _install_licenses
 }
 
 package_qemu-vmsr-helper() {
   pkgdesc="QEMU persistent reservation utility"
-  return
-  pkgdesc="QEMU persistent reservation utility"
-  depends=(gcc-libs glib2 libglib-2.0.so libgmodule-2.0.so glibc gnutls libcap-ng libcap-ng.so liburing liburing.so numactl libnuma.so pam libpam.so qemu-common=$pkgver-$pkgrel)
+  # NOTE: The qemu-vmsr-helper is only available on the x86 architecture.
+  arch=(x86_64)
+  depends=(glib2 libgcc libglib-2.0.so libgmodule-2.0.so glibc gnutls libcap-ng libcap-ng.so liburing liburing.so numactl libnuma.so pam libpam.so qemu-common=$pkgver-$pkgrel)
   mv -v $pkgname/* "$pkgdir"
   install -vDm 644 $pkgbase-$pkgver/contrib/systemd/$pkgname.{service,socket} -t "$pkgdir/usr/lib/systemd/system/"
   _install_licenses
@@ -1224,6 +1226,7 @@ package_qemu-base() {
     virtiofsd
   )
   optdepends=("${_qemu_base_optdepends[@]}")
+  optdepends_x86_64=('qemu-vmsr-helper: for accessing the Running Average Power Limit (RAPL) MSR')
   provides=(qemu=$pkgver)
   _install_licenses
 }
@@ -1243,6 +1246,7 @@ package_qemu-desktop() {
     qemu-vhost-user-gpu=$pkgver-$pkgrel
   )
   optdepends=("${_qemu_desktop_optdepends[@]}")
+  optdepends_x86_64=('qemu-vmsr-helper: for accessing the Running Average Power Limit (RAPL) MSR')
   provides=(qemu=$pkgver)
   _install_licenses
 }
@@ -1270,8 +1274,8 @@ package_qemu-full() {
     qemu-tests=$pkgver-$pkgrel
     qemu-tools=$pkgver-$pkgrel
     qemu-user=$pkgver-$pkgrel
-    qemu-vmsr-helper=$pkgver-$pkgrel
   )
+  depends_x86_64=(qemu-vmsr-helper=$pkgver-$pkgrel)
   optdepends=("${_qemu_full_optdepends[@]}")
   provides=(qemu=$pkgver)
   _install_licenses

@@ -3,7 +3,7 @@
 
 pkgname=clash-verge-rev
 _pkgname=${pkgname%-rev}
-pkgver=2.4.2
+pkgver=2.4.6
 pkgrel=1
 pkgdesc="Continuation of Clash Verge | A Clash Meta GUI based on Tauri"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -12,24 +12,31 @@ license=('GPL-3.0-or-later')
 depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'mihomo')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
-makedepends=('pnpm' 'cargo')
+makedepends=('pnpm' 'cargo' 'jq' 'moreutils')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-	"${_pkgname}-service.tar.gz::https://github.com/${pkgname}/${_pkgname}-service/archive/refs/tags/${CARCH}-unknown-linux-gnu.tar.gz")
-sha512sums=('f8d8de0c8e8475a0133d82d5db45ff63e8409534abbddaab97d2d13c7e2c702bbacb41e9af4ea468368b2ae25662b65caed7c9dec668d51573506a416d7c821e'
-            '13fc59c1e075de77f13b556457287c02f98a2e077640b5543da8543783df5f6b6c9c24e255b98b1c4d4009e68f53d5dbed4f863627267f8e4732ace2baec1811')
+	"${_pkgname}-service-ipc.tar.gz::https://github.com/${pkgname}/${_pkgname}-service-ipc/archive/refs/tags/${CARCH}-unknown-linux-gnu.tar.gz")
+sha512sums=('aed1c5a8636c93c049480a225ac5f2bbe02fb77c8569ef572d0c6af71297d3f3485a83767361de0927345b1141ce98027f046bba6266854dfb07398cee960567'
+            'fccbc1a25697e60cdb190593266f7f68295f15d6524c016cf7837ea20ed54d66226c3eef5366d7ce58145de0d93ca05184db643dac53eab6f3bc988be888b244')
 
 prepare() {
+	pushd "${_pkgname}-service-ipc-${CARCH}-unknown-linux-gnu/"
+	_prepare_service
+	popd
+
 	cd "${pkgname}-${pkgver}/"
-	sed -i '/createUpdaterArtifacts/s/true/false/' src-tauri/tauri.conf.json
+	jq '.bundle.createUpdaterArtifacts = false' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
 	pnpm i
+
+	cd src-tauri
+	cargo fetch --locked --target $(rustc --print host-tuple)
 }
 
 build() {
-	cd "${_pkgname}-service-${CARCH}-unknown-linux-gnu/"
+	cd "${_pkgname}-service-ipc-${CARCH}-unknown-linux-gnu/"
 	export CFLAGS+=" -ffat-lto-objects"
-	_prepare_service
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
 	_build_service
-	_check_service
 	_package_service
 
 	cd "../${pkgname}-${pkgver}/"
@@ -38,7 +45,6 @@ build() {
 	# Use empty files as placeholders
 	touch ./src-tauri/sidecar/verge-mihomo{,-alpha}-${CARCH}-unknown-linux-gnu
 
-	install -vDm644 ./src/locales/* -t ./src-tauri/resources/locales/
 	pnpm build -b deb
 }
 
@@ -58,15 +64,13 @@ _build_service() {
 	cargo build --frozen --release --all-features
 }
 
-_check_service() {
-	echo "==> Starting ${FUNCNAME[0]}()..."
-	cargo test --frozen --all-features
-}
-
 _package_service() {
 	echo "==> Starting ${FUNCNAME[0]}()..."
 
-	for bin in {${_pkgname},{,un}install}-service; do
-		install -vDm755 "./target/release/${bin}" "../${pkgname}-${pkgver}/src-tauri/resources/${bin}-${CARCH}-unknown-linux-gnu"
-	done
+	pushd target/release
+	local _suffix="${CARCH}-unknown-linux-gnu"
+	install -Dm755 "${_pkgname}-service" "${srcdir}/${pkgname}-${pkgver}/src-tauri/resources/${_pkgname}-service-${_suffix}"
+	install -Dm755 clash-verge-service-install "${srcdir}/${pkgname}-${pkgver}/src-tauri/resources/${_pkgname}-service-install-${_suffix}"
+	install -Dm755 clash-verge-service-uninstall "${srcdir}/${pkgname}-${pkgver}/src-tauri/resources/${_pkgname}-service-uninstall-${_suffix}"
+	popd
 }

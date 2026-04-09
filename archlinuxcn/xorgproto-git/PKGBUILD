@@ -3,7 +3,7 @@
 
 _pkgname=xorgproto
 pkgname=$_pkgname-git
-pkgver=2024.1.17.r2782.g81931cc
+pkgver=2025.1.4.r2788.ga0e67bb
 pkgrel=1
 pkgdesc='combined X.Org X11 Protocol headers (git version)'
 arch=('any')

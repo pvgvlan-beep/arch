@@ -7,7 +7,7 @@
 _target="x86_64-linux-gnu"
 pkgbase="${_target}-gcc"
 _pkgname=(gcc gcc-libs gcc-fortran gcc-objc)
-pkgver=15.2.1+r22+gc4e96a094636
+pkgver=15.2.1+r604+g0b99615a8aef
 _gccver=${pkgver%%+*}
 _majorver=${_gccver%%.*}
 pkgrel=1
@@ -21,16 +21,17 @@ makedepends=(${_target}-binutils
              libmpc
              libxcrypt
              zstd
+             tar
              git)
 if [[ "$pkgver" =~ \+g([0-9a-f]*)$ ]]; then
   _git_ref="commit=${BASH_REMATCH[1]}"
 else
   _git_ref="tag=releases/gcc-${pkgver}"
 fi
-options=(!emptydirs !distcc debug)
+options=(!emptydirs !distcc debug !buildflags)
 source=("git+https://gcc.gnu.org/git/gcc.git#${_git_ref}"
         gcc-ada-repro.patch)
-sha256sums=('d1d0263f7595e2189110dbe5d12608e144637a6a29a247e41c6926915caab8de'
+sha256sums=('fda170be6da777107c74ad322d51a508edf448b86ce8247755eb0eb1524f38b6'
             '1773f5137f08ac1f48f0f7297e324d5d868d55201c03068670ee4602babdef2f')
 
 _libdir="usr/lib/gcc/${_target}/${_gccver}"
@@ -59,6 +60,8 @@ build() {
   CXXFLAGS=${CXXFLAGS/-Werror=format-security/}
   ASMFLAGS+=" -ffile-prefix-map=${srcdir}=${DBGSRCDIR:-/usr/src/debug}"
   export ASMFLAGS
+  export FFLAGS=
+  export FCFLAGS=
 
   "$srcdir/gcc/configure" \
     --prefix=/usr \
@@ -104,8 +107,7 @@ build() {
     --enable-addons \
     --with-arch=x86-64
 
-  # Fills up /tmp on build machine otherwise...
-  make -j1
+  make
 }
 
 package_gcc-libs() {

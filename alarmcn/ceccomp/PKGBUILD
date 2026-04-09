@@ -1,7 +1,7 @@
 # Maintainer: dbgbgtf <dudududumaxver@outlook.com>
 # Maintainer: RocketDev <ma2014119@outlook.com>
 pkgname=ceccomp
-pkgver=3.3
+pkgver=4.1
 pkgrel=1
 pkgdesc="A C-based seccomp analysis tool"
 arch=(x86_64 aarch64)
@@ -18,9 +18,12 @@ makedepends=(
     util-linux # for flock to display a progress
     gettext # for i18n/l10n
 )
+checkdepends=(
+    python-pytest
+)
 
 source=("$pkgname"::git+https://github.com/dbgbgtf1/Ceccomp.git#tag=v${pkgver}?signed)
-b2sums=('f6b2f57c12f0824a4c05aeccc68ee735aa41a7637432f8abc0cacaad0dba60f5f71b0572559f1757856425809c73b4e4be98b0957455f83d0a324833a102264b')
+b2sums=('d1cf5bfafbe9e5e2ed82d37ea872dfdd2cecd894963509c231addf08616cf3bad051e4a0f36ba16e77d568e9a76407a80de14394828408487d40633098edb9a2')
 
 validpgpkeys=(
     '0816A179BB09248F30468BD6542A0969B5CEDCDB' # dbgbgtf1 <dudududumaxver@outlook.com>
@@ -29,12 +32,18 @@ validpgpkeys=(
 
 build() {
     # lilac always has clean root build
-    cd "$srcdir/$pkgname"
+    cd "$pkgname"
     ./configure --destdir="$pkgdir" --packager="Arch Linux CN"
     make
 }
 
+check() {
+    cd "$pkgname"
+    make test
+    python -m pytest test
+}
+
 package() {
-    cd "$srcdir/$pkgname"
+    cd "$pkgname"
     make install
 }

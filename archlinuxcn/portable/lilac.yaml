@@ -19,3 +19,7 @@ update_on:
     from_pattern: '-'
     to_pattern: '_'
     exclude_regex: "beta*"
+  - source: alpm
+    alpm: systemd-libs
+    provided: libudev.so
+    strip_release: true

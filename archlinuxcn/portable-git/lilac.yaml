@@ -14,3 +14,7 @@ post_build_script: |
 update_on:
   - source: github
     github: Kraftland/portable
+  - source: alpm
+    alpm: systemd-libs
+    provided: libudev.so
+    strip_release: true

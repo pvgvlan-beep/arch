@@ -1,6 +1,6 @@
 pkgname=julia-git-ordinarydiffeqnonlinearsolve-src
-pkgver=1.14.1
-_commit=83a01e56fc97bf6b194edf8c4a9613d19018f0ab
+pkgver=1.18.1
+_commit=a9e9ed7b8b3b947d0ab73fd4388963ca102d812d
 pkgrel=1
 pkgdesc="OrdinaryDiffEqNonlinearSolve.jl"
 url="https://github.com/SciML/OrdinaryDiffEq.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/SciML/OrdinaryDiffEq.jl.git#commit=$_commit")
-sha256sums=('0f5299184b6e8b020e07d0743fc2eca8aed0428d20b215ac57d8fd09dde86669')
+sha256sums=('d5690e9ee2217d377ff87c2c709a7abcec16090d1fc3b4fe1d643025c97c48f4')
 
 package() {
   cd OrdinaryDiffEq.jl/lib/OrdinaryDiffEqNonlinearSolve

@@ -2,42 +2,37 @@
 
 pkgname=simplescreenrecorder-git
 _pkgname=${pkgname%-git}
-pkgver=0.4.4.r73.g232eac7
-pkgrel=3
+pkgver=0.4.4.r76.gd790385
+pkgrel=1
 pkgdesc="A simple but powerful recording tool for X11, OpenGL and V4L2. (Git version)"
 arch=("x86_64")
 url="https://www.maartenbaert.be/${_pkgname}"
 license=("GPL-3.0-or-later")
-depends=("qt5-base" "qt5-x11extras"
+depends=("qt6-base"
 	"ffmpeg" "alsa-lib" "libpulse" "jack" "libgl" "glu" "v4l-utils"
 	"libx11" "libxext" "libxfixes" "libxi" "libxinerama"
 	"desktop-file-utils" "gtk-update-icon-cache" "pipewire")
 optdepends=("lib32-simplescreenrecorder-git: OpenGL recording of 32-bit applications")
-makedepends=("git" "cmake" "qt5-tools")
+makedepends=("git" "cmake" "qt6-tools")
 source=("git+https://github.com/MaartenBaert/ssr.git")
 sha256sums=('SKIP')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
 
 pkgver() {
-	cd ssr
-	# Use the tag of the last commit
-	git describe --long | sed -E 's/([^-]*-g)/r\1/;s/-/./g'
-}
-
-prepare() {
-	mkdir -p ssr/build
+	git -C ssr describe --long --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-	cd ssr/build
-	cmake -DCMAKE_INSTALL_PREFIX=/usr \
-		-DCMAKE_BUILD_TYPE=Release \
-		-DWITH_QT5=TRUE ..
+	cmake -B build \
+		-S ssr \
+		-D CMAKE_INSTALL_PREFIX=/usr \
+		-D CMAKE_BUILD_TYPE=None \
+		-D WITH_QT6=TRUE
 
-	make
+	cmake --build build
 }
 
 package() {
-	DESTDIR=${pkgdir} make -C ssr/build install
+	DESTDIR="${pkgdir}" cmake --install build
 }

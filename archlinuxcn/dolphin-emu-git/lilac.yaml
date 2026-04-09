@@ -12,7 +12,5 @@ repo_depends:
   - vulkan-memory-allocator-git
 
 update_on:
-  - source: aur
-    aur:
   - source: github
     github: dolphin-emu/dolphin

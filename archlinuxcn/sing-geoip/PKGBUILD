@@ -2,7 +2,7 @@
 
 pkgbase=sing-geoip
 pkgname=(sing-geoip-db sing-geoip-rule-set)
-pkgver=20250912
+pkgver=20260212
 pkgrel=1
 pkgdesc="GeoIP Database and Rule Sets for sing-box"
 arch=(any)
@@ -14,11 +14,11 @@ source=("${pkgver}-geoip.db::$url/releases/download/$pkgver/geoip.db"
         "${pkgver}-geoip-cn.db::$url/releases/download/$pkgver/geoip-cn.db"
         "${pkgver}-geoip-cn.db.sha256sum::$url/releases/download/$pkgver/geoip-cn.db.sha256sum"
         "${pkgver}-rule-set.tar.gz::$url/archive/refs/heads/rule-set.tar.gz")
-sha256sums=('a8018d5672b9a29136207c7048534d8f5d122fa8244eb129810c493a93b524b4'
-            'b2513f4fec2d6c37a14cd897d6ca14c32634a32d1104e94ebf89c947d8e43af2'
-            'b32d8adba16e4e09e42122bb4822e03f146488aa186c54f374582b63a984e493'
-            'ec72724ca377a343011709c6bb11ad967db2ac5ae6163d31061394a0c856aeda'
-            '96f046274d130d21ec93df7f87c8ebe80bca94c7c164c38f52c373806220a03b')
+sha256sums=('1c558ca40088e34e50067b4684c38165e3005eae4754dc2ac16f7f6255f5a299'
+            '60d3f2bc817b1c112ca5006a5a74d809e2d888be93f41f5e97b8100dcc051174'
+            '5a46ae1f58f2f3d1080cb2605bd778b403178ead95f084631f62477c35dc7a7c'
+            '83ab1b16e3592e8af300319ea47ef66cec8b61881e8ba7f4902118f874296df3'
+            'e4ca61e7abe5f4acaf5353099a0f793e63dae3c7870b0c11cc0d01c98cab1764')
 
 prepare() {
   mv ${pkgver}-geoip.db geoip.db

@@ -9,7 +9,7 @@
 
 _pkgname="hyprland"
 pkgname="$_pkgname-hidpi-xprop-git"
-pkgver=0.51.0.r67.gba24547
+pkgver=0.54.0.r71.ga4ecae9
 pkgrel=1
 pkgdesc="Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks"
 arch=("i686" "x86_64" "arm" "armv6h" "armv7h" "aarch64")
@@ -25,8 +25,10 @@ depends=(
   glslang
   hyprcursor-git
   hyprgraphics-git
+  hyprland-guiutils-git
   hyprlang-git
   hyprutils-git
+  hyprwire-git
   libdisplay-info
   libdrm
   libglvnd
@@ -40,6 +42,7 @@ depends=(
   libxkbcommon
   libxrender
   mesa
+  muparser
   opengl-driver
   pango
   pixman
@@ -122,9 +125,10 @@ pkgver() {
 }
 
 build() {
+  cd "$_pkgsrc"
   local cmake_options=(
     -B build
-    -S "$_pkgsrc"
+    -S .
     -G Ninja
     -W no-dev
     -D CMAKE_BUILD_TYPE=None
@@ -135,9 +139,10 @@ build() {
 }
 
 package() {
+  cd "$_pkgsrc"
   DESTDIR="$pkgdir" cmake --install build
-  install -Dm0644 "$_pkgsrc/LICENSE" -t "$pkgdir/usr/share/licenses/${pkgname}/"
-  install -Dm0644 "$_pkgsrc/subprojects/udis86/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-udis86"
+  install -Dm0644 LICENSE -t "$pkgdir/usr/share/licenses/${pkgname}/"
+  install -Dm0644 subprojects/udis86/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-udis86"
 
   # Avoid conflict w/ extra/xdg-desktop-portal-hyprland
   rm -rf "$pkgdir/usr/share/xdg-desktop-portal"

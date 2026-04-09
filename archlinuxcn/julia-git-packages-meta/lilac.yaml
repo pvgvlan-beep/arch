@@ -11,6 +11,7 @@ update_on_build:
   - pkgbase: julia-git-abstractdifferentiation-src
   - pkgbase: julia-git-abstractffts-src
   - pkgbase: julia-git-abstractlattices-src
+  - pkgbase: julia-git-abstractplutodingetjes-src
   - pkgbase: julia-git-abstracttrees-src
   - pkgbase: julia-git-accessors-src
   - pkgbase: julia-git-adapt-src
@@ -24,9 +25,7 @@ update_on_build:
   - pkgbase: julia-git-amplnlwriter-src
   - pkgbase: julia-git-andorsif-src
   - pkgbase: julia-git-animations-src
-  - pkgbase: julia-git-antic_jll-src
   - pkgbase: julia-git-aqua-src
-  - pkgbase: julia-git-arb_jll-src
   - pkgbase: julia-git-arnoldimethod-src
   - pkgbase: julia-git-arpack-src
   - pkgbase: julia-git-arpack_jll-src
@@ -39,6 +38,15 @@ update_on_build:
   - pkgbase: julia-git-attr_jll-src
   - pkgbase: julia-git-automa-src
   - pkgbase: julia-git-aws-src
+  - pkgbase: julia-git-aws_c_auth_jll-src
+  - pkgbase: julia-git-aws_c_cal_jll-src
+  - pkgbase: julia-git-aws_c_common_jll-src
+  - pkgbase: julia-git-aws_c_compression_jll-src
+  - pkgbase: julia-git-aws_c_http_jll-src
+  - pkgbase: julia-git-aws_c_io_jll-src
+  - pkgbase: julia-git-aws_c_s3_jll-src
+  - pkgbase: julia-git-aws_c_sdkutils_jll-src
+  - pkgbase: julia-git-aws_checksums_jll-src
   - pkgbase: julia-git-awss3-src
   - pkgbase: julia-git-argcheck-src
   - pkgbase: julia-git-axisalgorithms-src
@@ -46,7 +54,6 @@ update_on_build:
   - pkgbase: julia-git-bandedmatrices-src
   - pkgbase: julia-git-bangbang-src
   - pkgbase: julia-git-basedirs-src
-  - pkgbase: julia-git-basetype-src
   - pkgbase: julia-git-baselet-src
   - pkgbase: julia-git-batchedroutines-src
   - pkgbase: julia-git-benchmarktools-src
@@ -88,7 +95,6 @@ update_on_build:
   - pkgbase: julia-git-cairo-src
   - pkgbase: julia-git-cairomakie-src
   - pkgbase: julia-git-cancellationtokens-src
-  - pkgbase: julia-git-cassette-src
   - pkgbase: julia-git-categoricalarrays-src
   - pkgbase: julia-git-cddlib-src
   - pkgbase: julia-git-cenum-src
@@ -177,7 +183,6 @@ update_on_build:
   - pkgbase: julia-git-datavalueinterfaces-src
   - pkgbase: julia-git-decfp-src
   - pkgbase: julia-git-decfp_jll-src
-  - pkgbase: julia-git-deepdiffs-src
   - pkgbase: julia-git-definesingletons-src
   - pkgbase: julia-git-delaunaytriangulation-src
   - pkgbase: julia-git-delaydiffeq-src
@@ -196,6 +201,7 @@ update_on_build:
   - pkgbase: julia-git-dispatchdoctor-src
   - pkgbase: julia-git-distances-src
   - pkgbase: julia-git-distributions-src
+  - pkgbase: julia-git-dlfcn_win32_jll-src
   - pkgbase: julia-git-docstringextensions-src
   - pkgbase: julia-git-domainsets-src
   - pkgbase: julia-git-dsp-src
@@ -231,9 +237,9 @@ update_on_build:
   - pkgbase: julia-git-fastlapackinterface-src
   - pkgbase: julia-git-fastlevenbergmarquardt-src
   - pkgbase: julia-git-fastpower-src
-  - pkgbase: julia-git-fastrounding-src
   - pkgbase: julia-git-ffmpeg-src
   - pkgbase: julia-git-ffmpeg_jll-src
+  - pkgbase: julia-git-ffta-src
   - pkgbase: julia-git-fftviews-src
   - pkgbase: julia-git-fftw-src
   - pkgbase: julia-git-fftw_jll-src
@@ -250,7 +256,6 @@ update_on_build:
   - pkgbase: julia-git-flatbuffers-src
   - pkgbase: julia-git-flint_jll-src
   - pkgbase: julia-git-fastalmostbandedmatrices-src
-  - pkgbase: julia-git-foldingtrees-src
   - pkgbase: julia-git-fontconfig_jll-src
   - pkgbase: julia-git-format-src
   - pkgbase: julia-git-forwarddiff-src
@@ -259,13 +264,11 @@ update_on_build:
   - pkgbase: julia-git-freetypeabstraction-src
   - pkgbase: julia-git-freqtables-src
   - pkgbase: julia-git-fribidi_jll-src
-  - pkgbase: julia-git-functionproperties-src
   - pkgbase: julia-git-functionwrappers-src
   - pkgbase: julia-git-functionwrapperswrappers-src
   - pkgbase: julia-git-functors-src
   - pkgbase: julia-git-garishprint-src
   - pkgbase: julia-git-gaussquadrature-src
-  - pkgbase: julia-git-generalizedgenerated-src
   - pkgbase: julia-git-genericlinearalgebra-src
   - pkgbase: julia-git-genericschur-src
   - pkgbase: julia-git-geoformattypes-src
@@ -294,7 +297,6 @@ update_on_build:
   - pkgbase: julia-git-gridlayoutbase-src
   - pkgbase: julia-git-grisu-src
   - pkgbase: julia-git-groebner-src
-  - pkgbase: julia-git-groupscore-src
   - pkgbase: julia-git-gsl-src
   - pkgbase: julia-git-gsl_jll-src
   - pkgbase: julia-git-halfintegers-src
@@ -380,7 +382,6 @@ update_on_build:
   - pkgbase: julia-git-juliaformatter-src
   - pkgbase: julia-git-juliainterpreter-src
   - pkgbase: julia-git-juliasyntax-src
-  - pkgbase: julia-git-juliavariables-src
   - pkgbase: julia-git-jump-src
   - pkgbase: julia-git-jumpprocesses-src
   - pkgbase: julia-git-juniper-src
@@ -397,7 +398,6 @@ update_on_build:
   - pkgbase: julia-git-lapack_jll-src
   - pkgbase: julia-git-latticerules-src
   - pkgbase: julia-git-layoutpointers-src
-  - pkgbase: julia-git-lazy-src
   - pkgbase: julia-git-lazyarrays-src
   - pkgbase: julia-git-lazymodules-src
   - pkgbase: julia-git-lbfgsb-src
@@ -449,7 +449,6 @@ update_on_build:
   - pkgbase: julia-git-lsqfit-src
   - pkgbase: julia-git-madnlp-src
   - pkgbase: julia-git-makie-src
-  - pkgbase: julia-git-makiecore-src
   - pkgbase: julia-git-manifolddiff-src
   - pkgbase: julia-git-manifolds-src
   - pkgbase: julia-git-manifoldsbase-src
@@ -469,7 +468,6 @@ update_on_build:
   - pkgbase: julia-git-metis_jll-src
   - pkgbase: julia-git-microcollections-src
   - pkgbase: julia-git-micromamba-src
-  - pkgbase: julia-git-mkl-src
   - pkgbase: julia-git-mkl_jll-src
   - pkgbase: julia-git-measures-src
   - pkgbase: julia-git-mlstyle-src
@@ -583,20 +581,16 @@ update_on_build:
   - pkgbase: julia-git-pajarito-src
   - pkgbase: julia-git-pango_jll-src
   - pkgbase: julia-git-parallelmergecsr-src
-  - pkgbase: julia-git-pardiso-src
   - pkgbase: julia-git-parsers-src
   - pkgbase: julia-git-partialfunctions-src
   - pkgbase: julia-git-partitionedarrays-src
   - pkgbase: julia-git-pavito-src
-  - pkgbase: julia-git-pcre_jll-src
   - pkgbase: julia-git-pdmats-src
   - pkgbase: julia-git-parameters-src
   - pkgbase: julia-git-periodictable-src
   - pkgbase: julia-git-permutations-src
   - pkgbase: julia-git-physicalconstants-src
   - pkgbase: julia-git-pidfile-src
-  - pkgbase: julia-git-pikaparser-src
-  - pkgbase: julia-git-pipe-src
   - pkgbase: julia-git-pixman_jll-src
   - pkgbase: julia-git-pkgversion-src
   - pkgbase: julia-git-plotthemes-src
@@ -677,14 +671,15 @@ update_on_build:
   - pkgbase: julia-git-roundingemulator-src
   - pkgbase: julia-git-rsvg-src
   - pkgbase: julia-git-runtimegeneratedfunctions-src
+  - pkgbase: julia-git-s2n_tls_jll-src
   - pkgbase: julia-git-sccnonlinearsolve-src
   - pkgbase: julia-git-scimlbase-src
   - pkgbase: julia-git-scimljacobianoperators-src
+  - pkgbase: julia-git-scimllogging-src
   - pkgbase: julia-git-scimlnlsolve-src
   - pkgbase: julia-git-scimloperators-src
   - pkgbase: julia-git-scimlpublic-src
   - pkgbase: julia-git-scimlstructures-src
-  - pkgbase: julia-git-setrounding-src
   - pkgbase: julia-git-shaderabstractions-src
   - pkgbase: julia-git-shiftedarrays-src
   - pkgbase: julia-git-signeddistancefields-src
@@ -692,11 +687,9 @@ update_on_build:
   - pkgbase: julia-git-scratch-src
   - pkgbase: julia-git-setfield-src
   - pkgbase: julia-git-showoff-src
-  - pkgbase: julia-git-simddualnumbers-src
   - pkgbase: julia-git-acl_jll-src
   - pkgbase: julia-git-simdtypes-src
   - pkgbase: julia-git-simplebufferstream-src
-  - pkgbase: julia-git-simplegraphs-src
   - pkgbase: julia-git-simplenonlinearsolve-src
   - pkgbase: julia-git-simplepartitions-src
   - pkgbase: julia-git-simplepolynomials-src
@@ -712,7 +705,6 @@ update_on_build:
   - pkgbase: julia-git-solvercore-src
   - pkgbase: julia-git-sparsebandedmatrices-src
   - pkgbase: julia-git-sparseconnectivitytracer-src
-  - pkgbase: julia-git-sparsedifftools-src
   - pkgbase: julia-git-sparseinversesubset-src
   - pkgbase: julia-git-sparsematricescsr-src
   - pkgbase: julia-git-sparsematrixcolorings-src
@@ -731,7 +723,6 @@ update_on_build:
   - pkgbase: julia-git-softglobalscope-src
   - pkgbase: julia-git-sortingalgorithms-src
   - pkgbase: julia-git-specialfunctions-src
-  - pkgbase: julia-git-stablehashtraits-src
   - pkgbase: julia-git-stablerngs-src
   - pkgbase: julia-git-stackviews-src
   - pkgbase: julia-git-static-src
@@ -801,6 +792,7 @@ update_on_build:
   - pkgbase: julia-git-truncatedstacktraces-src
   - pkgbase: julia-git-tsvd-src
   - pkgbase: julia-git-tulip-src
+  - pkgbase: julia-git-tullio-src
   - pkgbase: julia-git-tupletools-src
   - pkgbase: julia-git-typedtables-src
   - pkgbase: julia-git-tzjdata-src
@@ -809,14 +801,12 @@ update_on_build:
   - pkgbase: julia-git-unityper-src
   - pkgbase: julia-git-unsafearrays-src
   - pkgbase: julia-git-unsafeatomics-src
-  - pkgbase: julia-git-unsafeatomicsllvm-src
   - pkgbase: julia-git-unsafepointers-src
   - pkgbase: julia-git-micromamba_jll-src
   - pkgbase: julia-git-uris-src
   - pkgbase: julia-git-unpack-src
   - pkgbase: julia-git-unicodefun-src
   - pkgbase: julia-git-unitful-src
-  - pkgbase: julia-git-unitfullatexify-src
   - pkgbase: julia-git-unzip-src
   - pkgbase: julia-git-vectorinterface-src
   - pkgbase: julia-git-vectorizationbase-src
@@ -827,9 +817,7 @@ update_on_build:
   - pkgbase: julia-git-vulkan_headers_jll-src
   - pkgbase: julia-git-vulkan_loader_jll-src
   - pkgbase: julia-git-wayland_jll-src
-  - pkgbase: julia-git-wayland_protocols_jll-src
   - pkgbase: julia-git-weakcachesets-src
-  - pkgbase: julia-git-weakkeyiddicts-src
   - pkgbase: julia-git-weakrefstrings-src
   - pkgbase: julia-git-weakvaluedicts-src
   - pkgbase: julia-git-webp-src
@@ -837,7 +825,6 @@ update_on_build:
   - pkgbase: julia-git-wglmakie-src
   - pkgbase: julia-git-widgetsbase-src
   - pkgbase: julia-git-isoband_jll-src
-  - pkgbase: julia-git-widthlimitedio-src
   - pkgbase: julia-git-wignersymbols-src
   - pkgbase: julia-git-woodburymatrices-src
   - pkgbase: julia-git-libsixel_jll-src
@@ -860,7 +847,6 @@ update_on_build:
   - pkgbase: julia-git-xorg_libxinerama_jll-src
   - pkgbase: julia-git-xorg_libxrandr_jll-src
   - pkgbase: julia-git-xorg_libxrender_jll-src
-  - pkgbase: julia-git-xorg_libpthread_stubs_jll-src
   - pkgbase: julia-git-xorg_libxcb_jll-src
   - pkgbase: julia-git-xorg_libxkbfile_jll-src
   - pkgbase: julia-git-xorg_xcb_util_cursor_jll-src

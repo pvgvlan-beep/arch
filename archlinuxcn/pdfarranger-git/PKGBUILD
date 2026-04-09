@@ -2,7 +2,7 @@
 
 pkgname=pdfarranger-git
 _pkgname=${pkgname%-git}
-pkgver=1.12.1.r14.g30e556e
+pkgver=1.13.0.r5.g73dacec
 pkgrel=1
 pkgdesc="Helps merge or split PDF documents and rotate, crop and rearrange pages"
 arch=('any')

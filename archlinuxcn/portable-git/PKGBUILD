@@ -1,11 +1,11 @@
 # Maintainer: Kimiblock Moe
 pkgname=portable-git
 epoch=1
-pkgver=9.0rc3.r1.g7dbcf27d
+pkgver=14.0.r66.gc870655f
 pkgrel=1
 epoch=
 pkgdesc="Portable Sandboxing framework"
-arch=('any')
+arch=('x86_64' 'aarch64' 'loongarch64')
 url="https://github.com/Kraftland/portable"
 license=(GPL-3.0-or-later)
 provides=(portable)
@@ -13,41 +13,32 @@ groups=()
 options=(!debug !strip)
 conflicts=(portable)
 
-makedepends+=(git)
-
 depends=(
 	"libnotify"
 	pipewire
-	"procps-ng"
 	"coreutils"
-	"awk"
-	"xxd"
-	"xdg-user-dirs"
-	"xorg-xhost"
 	"zenity"
 	"xdg-dbus-proxy"
 	"bubblewrap"
 	"util-linux"
-	"glib2"
-	"wayland"
+	"systemd-libs"
+	"glibc"
 	"dbus"
 	"bash"
-	"lsb-release"
-	"psmisc"
-	"flatpak-xdg-utils"
-	"xdg-desktop-portal"
 	"xdg-desktop-portal-impl"
-	"inotify-tools"
 	"grep"
 )
 
 optdepends=(
 	'at-spi2-core: accessibility'
 	'orca: screen reader'
+	'netsock: Per-app firewall'
 )
 
 makedepends+=(
 	"libarchive"
+	"git"
+	"go"
 )
 
 checkdepends=()
@@ -61,11 +52,15 @@ function pkgver() {
 	git describe --long --tags --abbrev=8 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
+function build() {
+	cd "${srcdir}/portable"
+	export srcdir
+	lib/build.sh
+}
+
 function package() {
-	cd portable
-	install -Dm755 portable.sh "${pkgdir}/usr/bin/portable"
-	install -d "${pkgdir}/usr/lib/"
-	cp -r "${srcdir}/portable/lib" "${pkgdir}/usr/lib/portable"
-	install -t "${pkgdir}/usr/share/portable" -Dm755 "${srcdir}/portable/share"/*
-	install -Dm755 portable-pools "${pkgdir}/usr/bin/portable-pools"
+	export srcdir
+	export pkgdir
+	cd "${srcdir}/portable"
+	lib/package.sh
 }

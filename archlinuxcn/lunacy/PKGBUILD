@@ -1,18 +1,18 @@
 # Maintainer: Gavin Luo <lunt.luo#gmail.com>
-# Contributor: smowtenshi <smowtenshi at protonmail dot com>
-# Contributor: Asim Bera <asimbera at outlook dot in>
 
-# Free distribution for non-commercial use, see 
+# Free distribution for non-commercial use, see
 # https://github.com/icons8/lunacy-docs/issues/84#issuecomment-2302582626
 
 pkgname=lunacy
-pkgver=11.6
+pkgver=13.0
 pkgrel=1
 pkgdesc="Free design software that keeps your flow with AI tools and built-in graphics"
 arch=('x86_64')
 url="https://icons8.com/lunacy"
 license=("LicenseRef-${pkgname}")
 depends=('glibc' 'hicolor-icon-theme' 'fontconfig')
+makedepends=('dpkg')
+options=(!debug)
 conflicts=("${pkgname}-bin")
 
 source=("mime.xml"
@@ -20,14 +20,14 @@ source=("mime.xml"
 source_x86_64=("lunacy_x86_64_${pkgver}.deb::https://lcdn.icons8.com/setup/Lunacy_${pkgver}.deb")
 
 sha256sums=('be1683401bdd1d39df283e8bdceb01704566a753fef3e4da7717827e8ebe2c55'
-            '9904d1bc4aed149fc75fa9f2d9c566d428da31b140d8066836478b6b23cf03f8')
-sha256sums_x86_64=('543776a813630b27cecb7bd915a55cdc123cce1426cc4231603370b3b0c86027')
+            '3b5cc79cb27f77f77ab95de27a6a42135369ba43697c4c8d07a5b383aecd5eac')
+sha256sums_x86_64=('e7c3b197b77bb9f0846fc49db4676a60a2937eeebdbd156cfd11b482d539c909')
 
 package() {
-  bsdtar -xf data.tar.xz -C "${pkgdir}/"
+  dpkg -x lunacy_x86_64_${pkgver}.deb "${pkgdir}/"
 
   install -d "${pkgdir}/usr/bin"
-  ln -srv /opt/icons8/${pkgname}/Lunacy "${pkgdir}"/usr/bin/lunacy
+  ln -svf /opt/icons8/${pkgname}/Lunacy "${pkgdir}"/usr/bin/lunacy
 
   install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
   install -m644 mime.xml    "${pkgdir}/usr/share/mime/packages/${pkgname}.xml"

@@ -1,5 +1,5 @@
 pkgname=pandoc-bin
-pkgver=3.8.2
+pkgver=3.9
 pkgrel=1
 pkgdesc="Pandoc - executable only, without 750MB Haskell depends/makedepends"
 url="https://pandoc.org"
@@ -14,9 +14,9 @@ source=("$pkgname-source-$pkgver.tar.gz::https://github.com/jgm/pandoc/archive/$
 source_x86_64=("$pkgname-bin-$pkgver.tar.gz::https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("$pkgname-bin-$pkgver.tar.gz::https://github.com/jgm/pandoc/releases/download/${pkgver}/pandoc-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums=('d8f08e0228958522073ceedfae7ba463703e6212dd823868f0b7190d63ccebaf')
-sha256sums_x86_64=('3252c5fd8234925f46973f4f17f852ccda64777a0c631d5735861c7eb4d69132')
-sha256sums_aarch64=('3252c5fd8234925f46973f4f17f852ccda64777a0c631d5735861c7eb4d69132')
+sha256sums=('d8da16e1ad1f685123fbc1a5a83b74766bcfd939dc6989484822f023bb70438f')
+sha256sums_x86_64=('872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003')
+sha256sums_aarch64=('872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003')
 
 package() {
   cd "${srcdir}/pandoc-${pkgver}"

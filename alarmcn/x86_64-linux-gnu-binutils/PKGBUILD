@@ -2,22 +2,22 @@
 
 _target="x86_64-linux-gnu"
 pkgname=${_target}-binutils
-pkgver=2.45+r29+g2b2e51a31ec7
+pkgver=2.46
 pkgrel=1
 pkgdesc="A set of programs to assemble and manipulate binary and object files (${_target})"
 arch=(aarch64 armv7h i686 x86_64)
 url='https://www.gnu.org/software/binutils/'
 license=(GPL-2.0-or-later GPL-3.0-or-later LGPL-2.0-or-later LGPL-3.0-or-later GFDL-1.3 FSFAP)
 depends=(glibc jansson libelf zlib zstd)
-makedepends=(git)
-options=(staticlibs !distcc !ccache)
+makedepends=(git tar)
+options=(staticlibs !distcc !ccache !lto)
 if [[ "$pkgver" =~ \+g([0-9a-f]*)$ ]]; then
   _git_ref="commit=${BASH_REMATCH[1]}"
 else
   _git_ref="tag=binutils-${pkgver//./_}"
 fi
 source=("git+https://sourceware.org/git/binutils-gdb.git#${_git_ref}")
-sha256sums=('2ff220ec18e2dd9462b5fdb788f46283cc51de4f028d9137eab5a5dd5b7edc36')
+sha256sums=('0a4d90af84c0c310048fa80352178fc16bfb98de6dbf7c7efeb1d7f6276ed011')
 
 prepare() {
   mkdir -p binutils-build

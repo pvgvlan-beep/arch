@@ -1,6 +1,6 @@
 pkgname=julia-git-delaunaytriangulation-src
-pkgver=1.6.4
-_commit=da9f582bd6b9f97d218bc5a98199f886b0e13d6b
+pkgver=1.6.6
+_commit=29cf338ec2b93b89a1310da6eedae7e399b004da
 pkgrel=1
 pkgdesc="DelaunayTriangulation.jl"
 url="https://github.com/JuliaGeometry/DelaunayTriangulation.jl.git"
@@ -9,7 +9,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaGeometry/DelaunayTriangulation.jl.git#commit=$_commit")
-sha256sums=('35efef43fa4085720f8fe706650663c95b5b8fd1f1777dda40b2e2d786569ad7')
+sha256sums=('dc6daa5b1ba659fd85c4035e83ef549bc9f3a88c22f1ef1a4c827c6a372d7672')
 
 package() {
   cd DelaunayTriangulation.jl

@@ -1,9 +1,10 @@
 pkgbase=julia-git-plots-src
-_subpkgs=(RecipesBase
+_subpkgs=(Plots
+          RecipesBase
           RecipesPipeline)
-pkgname=(julia-git-plots-src)
-pkgver=1.41.1
-_commit=30da65fb7db8cd3fe3af5bb6c513abd4db008c80
+pkgname=()
+pkgver=1.41.6
+_commit=3165bad4cc30aa83ffb7b76382b3f19ce6674c4f
 pkgrel=1
 pkgdesc="Plots.jl"
 url="https://github.com/JuliaPlots/Plots.jl.git"
@@ -12,15 +13,7 @@ license=('MIT')
 makedepends=(git julia-pkg-scripts)
 depends=(julia-git)
 source=("git+https://github.com/JuliaPlots/Plots.jl.git#commit=$_commit")
-sha256sums=('0a62779a7c31351aa1c863abf1cdd30ed07271b8b7ec82cbfe49d5afacad6086')
-
-package_julia-git-plots-src() {
-  cd Plots.jl
-
-  JULIA_INSTALL_SRCPKG=1 . /usr/lib/julia/julia-install-pkg.sh Plots "${pkgdir}" "${pkgname}" julia-git
-
-  rm -rf "${dest_dir}"/{RecipesBase,RecipesPipeline}
-}
+sha256sums=('23d195b4ef677549d110c04a2e7d282f3060357438fcad6cce34b73d7a0e9db2')
 
 _subpackage() {
   local _subpkg=$1

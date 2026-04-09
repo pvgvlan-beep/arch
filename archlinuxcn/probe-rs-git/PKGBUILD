@@ -1,8 +1,8 @@
-# Maintainer: Coelacanthus <coelacanthus@archlinuxcn.org>
+# Maintainee: Coelacanthus <coelacanthus@archlinuxcn.org>
 # Contributor: Dominic Meiser [git at msrd0 dot de]
 
 pkgname="probe-rs-git"
-pkgver=0.29.0.r142.gcbc4c02
+pkgver=0.31.0.r84.gf104fcf
 pkgrel=1
 pkgdesc='A collection of on chip debugging tools to communicate with microchips.'
 url='https://probe.rs'
@@ -23,25 +23,18 @@ provides=(
     'cargo-flash'
     'probe-rs'
     'rtthost'
-    'smoke_tester'
-    'target-gen'
-    'xtask'
 )
 conflicts=(
     'cargo-embed'
     'cargo-flash'
     'probe-rs'
-    'rtthost'
-    'smoke_tester'
-    'target-gen'
-    'xtask'
 )
 source=(
     "$pkgname::git+https://github.com/probe-rs/probe-rs.git"
-    "$pkgname-69-probe-rs.rules::https://github.com/probe-rs/webpage/raw/refs/heads/master/public/files/69-probe-rs.rules"
+    "$pkgname-$pkgver-69-probe-rs.rules::https://github.com/CoelacanthusHex/webpage/raw/refs/heads/fix-udev/public/files/69-probe-rs.rules"
 )
 b2sums=('SKIP'
-        '155e37902a17198be77c3aa1f1f9407ab2112083606630f5115ca27261a47345fb646770ff44d90cd258d8bc187d4b2a0f5620b3bc0eadaddd5a845d4226a45f')
+        'be4982332df421a75ec6888bebf6bec90df6e197044046e4ce7575cdc2ba853ab8debe0630d56aea8c358f09e9cd26e2d52c84cdbe130ec4d262d8b54e84b67c')
 
 pkgver() {
     cd "$pkgname"
@@ -53,30 +46,27 @@ pkgver() {
 }
 
 prepare() {
-	cd "$pkgname"
+    cd "$pkgname"
 
-    # Arch doesn't have this system group, but if user create this group and it's not system group, newer systemd will
-    # ignore this rule.
-    sed -i \
-        -e 's/, MODE="660"//g' \
-        -e 's/, GROUP="plugdev"//g' \
-        ../"$pkgname-69-probe-rs.rules"
+    # https://github.com/probe-rs/probe-rs/pull/3583
+    git cherry-pick -n 75545a41e9a8859bfd72e8d6493e096f6d8448fd^..6688ca4b6c114e1559bc3e743868a5402c7812c2
 
-	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-	cd "$pkgname"
-	
-	export RUSTUP_TOOLCHAIN=stable
-	export CARGO_TARGET_DIR=target
-	CFLAGS+=" -ffat-lto-objects"
+    cd "$pkgname"
+    
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    CFLAGS+=" -ffat-lto-objects"
 
-	cargo auditable build \
-		--frozen \
-		--release \
-        --all-features
+    cargo auditable build \
+        --frozen \
+        --release \
+        --no-default-features \
+        --features remote
 
     SHELL=zsh  target/release/probe-rs complete --shell zsh install --manual > _probe-rs
     SHELL=bash target/release/probe-rs complete --shell bash install --manual > probe-rs.bash
@@ -89,21 +79,40 @@ _check() {
     cargo test \
         --workspace \
         --frozen \
-        --all-features
+        --no-default-features \
+        --features remote
+}
+
+_pick() {
+    install -Dm0755 target/release/"$1" -t "$pkgdir/usr/bin/"
+    rm target/release/"$1"
 }
 
 package() {
-	cd "$pkgname"
+    cd "$pkgname"
+    # Remove all other files.
+    find target/release \
+        -mindepth 1 \
+        -type d \
+        -exec rm -rf {} +
+    # Remove all non-executable files.
     find target/release \
         -maxdepth 1 \
-        -executable \
         -type f \
-        -exec install -Dm0755 -t "$pkgdir/usr/bin/" {} +
+        -not -perm /u+x,g+x,o+x \
+        -delete
+    # Remove all executable files not for end users.
+    rm target/release/{target-gen,xtask,libsmoke_tester_macros.so}
+    _pick probe-rs
+    _pick cargo-flash
+    _pick cargo-embed
+    # Ensure no files to install.
+    rmdir target/release
 
-	install -Dm644 _probe-rs -t "$pkgdir/usr/share/zsh/site-functions"
-	install -Dm644 probe-rs.bash -t "$pkgdir/usr/share/bash-completion/completions/"
-	install -Dm644 probe-rs.fish -t "$pkgdir/usr/share/fish/vendor_completions.d"
-	install -Dm644 "$srcdir/$pkgname-69-probe-rs.rules" "$pkgdir/usr/lib/udev/rules.d/69-probe-rs.rules"
+    install -Dm644 _probe-rs -t "$pkgdir/usr/share/zsh/site-functions"
+    install -Dm644 probe-rs.bash -t "$pkgdir/usr/share/bash-completion/completions/"
+    install -Dm644 probe-rs.fish -t "$pkgdir/usr/share/fish/vendor_completions.d"
+    install -Dm644 "$srcdir/$pkgname-$pkgver-69-probe-rs.rules" "$pkgdir/usr/lib/udev/rules.d/69-probe-rs.rules"
 }
 
 # vim: set sts=4 ts=4 sw=4 et:

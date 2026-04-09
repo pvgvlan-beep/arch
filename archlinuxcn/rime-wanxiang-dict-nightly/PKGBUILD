@@ -3,7 +3,7 @@
 pkgbase=rime-wanxiang-dict-nightly
 _pkgbase=${pkgbase%-dict-nightly}
 pkgname=(rime-wanxiang-dict-nightly rime-wanxiang-pro-dict-nightly)
-pkgver=13.1.0+r20251009.222020
+pkgver=15.1.5+r20260308.113520
 _schema_version=${pkgver%%+*}
 pkgrel=1
 pkgdesc="万象词库——每日构建版"
@@ -13,15 +13,16 @@ license=('CC-BY-4.0')
 url="https://github.com/amzxyz/rime_wanxiang"
 source=("${url}/archive/refs/tags/v${_schema_version}.tar.gz"
         build.sh)
-b2sums=('b799b69b285b380c971ea62807b91253fce8b1ade1cebc383835a49ed9f4ee6b0187421a2b36d284ddcb20c34f6695366a15495137702db835173524729c4222'
+b2sums=('ec044b96890c960f4178d4155d6d5e26a90f7a4faf6866542ca970f6f03a8602047a56b5abd4ccf2f64ebacc9d7d8dfefb73128d55ae86e69b49ca7069d187ea'
         'e1c0a4adf4a6175ac1343c9d94d5deb6d3e134b5258111849cc714893bb1fb70d308ffb900969e510087c59489318678a3e4ad88c8a134f03d90722a1202a672'
-        '9fff2e6a3996f1cb0254cc0930d6168e27fa697f367ba0b8c75397c0944e199d7f1f7347182bb42158524552345f373015a3314bc48bc55ae9308123e0651035'
-        '7c5ace33acde2ced5391f5cf972dcd75e155587e91f3000b8ed2cf7219242b80ad4834bda4bc4fb9a240e75b94aa8e325b15ee05842689e78e5721297fc38a8c'
-        'd630a17283df331c105a6f9096c766691264137ea66541994ba3508510990d4937fcdd286807ee88b4be14bb077b66a555897a13ed750d5b41cbe88d64fa311c'
-        'e36a1093ee94edccca16937bcc1ac26842cb8105a0c6e17d6d910d6b9cb627d0adfd93adcc4d77c1cd64591940c45de916db0666e15e307ed1fc3e1d54479845'
-        'e6f2008a27086871f5a7d1e241be32e1fdeaa9614eb430d14620b05e2f91982d634ddcb16ef7dd72751f080c8c517484d57a68d2250c35e629913229850a41fd'
-        'ef2913950b4109e24e80a47aa143b7373875a811a9eba6a9ff83c1032564487c469be4f7c4ea0fd2547859703c2e7f8510a8410dda176277467fa1681e807c2a'
-        'bcea9118a3c9496ea3b95bb9bc6115fdc8a58e4672ab0a3b8807e4d58e8b498380953ec7c2b0a1cc3cb619325144fde48ce7e32ecc210fc2d56660a7a5a3865f')
+        'd348938bde683d985850d72fe21fa85feaeb6d6fa0a208b723d47a5314cb60d1a4335bb931951fc79bbe358c059822a09160ca02ee09c28cb3b49056825c75c2'
+        '5eadbe0005296d19bfcdab8a01a6630e2f05d0b344fe56258649c57943ae89dbc7195507d85be5f5d051238a3b6ba2093c8d9262136f907be5b54a87cffa89ae'
+        'cb9456d8460fe289df624e8cc64a4bcf2aa113bc55db3ee2204ae4b105b64d72f7dab6d92e6e051c39c94067bbdf4979b0c02d1c8ac0181b6cc283b814aa049c'
+        '0da09af9d24a4dcf757d349c22a3a0a5433058a2b831fc06ca0fda5a6146d2522969ae008c2077981c626335eafdb81d9d8e11dae699ff0d5b2e4581ef0348cc'
+        '97e1ce1745d091f2d4b456bf8511e48e8aa13d563ef870c83914f71787a5e47dc8e38545c7018b534d3c7d618569f1eb0324df3c4fe80d3061374928eca00277'
+        'c0aeb5facc5f2b093347c7b1c7d90e920039a1b27564b85ebfa619c090ead06ccba0b5a3e290373db81825be9136381a14476381de2302892a3288196e0df0dc'
+        'b0c9fc9b2ebe130a535bbbafd88e8150cda3c4461b58523c73cd1a9a9a72c71469d7040bc5685ba0b815aac0fc42e4b497e0b4574911e352741c03a5ed5b41d4'
+        'efab1b98261517c127145498af18913c3ef54232a3965cedc55f8642adcc3481b64a9360e02eae981f3bbdcb4e4d6f680c284c9961120c4298afea8ee6a6316b')
 noextract=()
 makedepends=("librime" "rime-prelude" "rime-essay" "sed" "python" "zip" "rsync")
 
@@ -33,6 +34,7 @@ declare -A _dict_filenames=(
   [tiger]="pro-tiger-fuzhu-dicts.zip"
   [wubi]="pro-wubi-fuzhu-dicts.zip"
   [zrm]="pro-zrm-fuzhu-dicts.zip"
+  [shouyou]="pro-shouyou-fuzhu-dicts.zip"
 )
 
 for _dict in "${!_dict_filenames[@]}"; do
@@ -67,6 +69,7 @@ declare -A _fuzhus=(
   [hanxin]="汉心"
   [wubi]="五笔前2"
   [tiger]="虎码首末"
+  [shouyou]="首右"
 )
 
 build() {
@@ -126,14 +129,14 @@ package_rime-wanxiang-pro-dict-nightly() {
 # - ${_pkgbase}-data
 # - ${_pkgbase}-dict-<schema>
 #   - ${_pkgbase}-dict
-# 
+#
 # ${_pkgbase}-pro-<schema>
 # - ${_pkgbase}-pro-data
 # - [${_pkgbase}-pro-data-fuzhu]
 #   - ${_pkgbase}-pro-data-<fuzhu>-fuzhu
 #     - ${_pkgbase}-pro-dict-<fuzhu>-fuzhu
 #       - ${_pkgbase}-pro-dict
-# 
+#
 for _schema in "${!_schemas[@]}"; do
     _schema_name=${_schemas[$_schema]}
 

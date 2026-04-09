@@ -5,7 +5,7 @@
 pkgbase=qt6-base-24hms
 pkgname=(qt6-base-24hms)
 
-_pkgver=6.9.2
+_pkgver=6.10.2
 pkgver=${_pkgver/-/}
 pkgrel=1.4
 arch=(x86_64)
@@ -49,6 +49,7 @@ depends=(libicui18n.so brotli
          sqlite
          systemd-libs
          tslib
+         wayland
          xcb-util-cursor
          xcb-util-image
          xcb-util-keysyms
@@ -64,11 +65,13 @@ makedepends=(python alsa-lib
              git
              gst-plugins-base-libs
              gtk3
+             jemalloc
              libfbclient
              libpulse
              mariadb-libs
              ninja
              postgresql
+             renderdoc
              unixodbc
              vulkan-headers
              xmlstarlet)
@@ -80,7 +83,6 @@ optdepends=('freetds: MS SQL driver'
             'pango: GTK platform plugin'
             'perl: for syncqt'
             'postgresql-libs: PostgreSQL driver'
-            'qt6-wayland: to run Qt6 applications in a Wayland session'
             'unixodbc: ODBC driver')
 
 provides=("qt6-base=$pkgver")
@@ -88,6 +90,8 @@ conflicts=(qt6-base "qt6-3d>$pkgver" "qt6-5compat>$pkgver" "qt6-base>$pkgver" "q
 _pkgfn=qtbase
 source=(
       oldherl-24hms.patch
+      0001-text-input-v3-use-dashed-underline-instead-of-solid-.patch
+      0002-text-input-v3-always-update-cursor-rectangle-after-e.patch
       'https://build.archlinuxcn.org/~oldherl/files/cldr/47/core.zip'
       'https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab'
       git+https://code.qt.io/qt/$_pkgfn#tag=v$_pkgver
@@ -95,19 +99,22 @@ source=(
         qt6-base-nostrip.patch)
 sha256sums=(
       '0c845268bde9718fbd76ad759b8a51352a5fddd30dbd76aaa7d4dbf5ea010151'
+      8e21c0a5d4c5b05b9a235dcde7b9ddb1217181183b37d42e472753999a7f65d7
+      bae52d3f395be34c444d9f0e9368ad9f900269818c93e247f207c502a1d6b48e
       'd5ee2abac64158c04884a722f8ef4830ea22b6c74aac20185be2838db8eda788'
       '9660ebcab661e7a6bbb194a6c031fb89bea532af4f34fa5d99d653c20d9562cb'
-      '4660524959f547a58839ff56c695994e061dc3fa3646b06cca951a7ef1748aae'
+      '568e53ff276e8abe051c62269679886bb9efb56b6ac7949889ebe335e22e760f'
             '5411edbe215c24b30448fac69bd0ba7c882f545e8cf05027b2b6e2227abc5e78'
             '4b93f6a79039e676a56f9d6990a324a64a36f143916065973ded89adc621e094')
 
 prepare() {
   patch -d $_pkgfn -p1 < qt6-base-cflags.patch # Use system CFLAGS
   patch -d $_pkgfn -p1 < qt6-base-nostrip.patch # Don't strip binaries with qmake
-  git -C $_pkgfn cherry-pick -n dc52aa68ea305d8ef40f8b514bfeba80cd6c2c1e # Unbreak reproducibility
 
   cd $_pkgfn
   patch -p1 -i ../oldherl-24hms.patch
+  patch -p1 -i ../0001-text-input-v3-use-dashed-underline-instead-of-solid-.patch
+  patch -p1 -i ../0002-text-input-v3-always-update-cursor-rectangle-after-e.patch
   cd util/locale_database
   echo "This is slow. It takes about 4 minutes on my desktop."
   ./cldr2qlocalexml.py ../../../ > ./24h.xml
@@ -115,6 +122,13 @@ prepare() {
 }
 
 build() {
+  # Set no_direct_extern_access based on architecture
+  if [[ $CARCH == "aarch64" ]]; then
+    _no_direct_extern_access=OFF
+  else
+    _no_direct_extern_access=ON
+  fi
+
   cmake -B build -S $_pkgfn -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -132,7 +146,7 @@ build() {
     -DFEATURE_openssl_linked=ON \
     -DFEATURE_system_sqlite=ON \
     -DFEATURE_system_xcb_xinput=ON \
-    -DFEATURE_no_direct_extern_access=ON \
+    -DFEATURE_no_direct_extern_access=$_no_direct_extern_access \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
     -DCMAKE_MESSAGE_LOG_LEVEL=STATUS
   cmake --build build

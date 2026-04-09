@@ -5,7 +5,7 @@
 
 pkgname=obs-studio-git
 _pkgname=${pkgname%-git}
-pkgver=32.0.1.r0.g0b12296
+pkgver=32.1.0rc4.r1.g5d04d51
 pkgrel=1
 epoch=5
 pkgdesc="Free, open source software for live streaming and recording (with websocket support)"
@@ -41,6 +41,8 @@ prepare() {
 	git submodule init
 	git config submodule.plugins/obs-websocket.url "${srcdir}/obs-websocket/"
 	git -c protocol.file.allow=always submodule update
+
+	git cherry-pick -n 26dfacbd4f5217258a2f1c5472a544c65a182d10 # Fix Qt 6.10 build
 }
 
 build() {
